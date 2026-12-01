@@ -1,0 +1,571 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <meta name="description" content="Техническое задание v1.0 на разработку учебного цифрового маркетплейса в стиле Eneba: продуктовые требования, архитектура, стек, безопасность, тестирование и план на 7 дней.">
+  <title>Eneba Marketplace — Техническое задание v1.0</title>
+  <style>
+    :root{
+      --bg:#101311;--panel:#171d19;--panel-2:#1d2520;--panel-3:#232e27;
+      --line:#334239;--text:#edf3ed;--muted:#a6b5aa;--soft:#75877b;
+      --accent:#b7f36b;--accent-2:#d5ff9f;--accent-ink:#17200f;
+      --blue:#8dc8ff;--violet:#c8a9ff;--amber:#ffd18a;--red:#ff9d9d;
+      --radius:18px;--shadow:0 18px 60px rgba(0,0,0,.24);--max:1380px;
+      --mono:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono",monospace;
+      --sans:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:90px}
+    body{margin:0;background:radial-gradient(ellipse at 75% -10%,rgba(183,243,107,.10),transparent 34%),var(--bg);color:var(--text);font:15px/1.65 var(--sans)}
+    a{color:var(--accent-2);text-decoration:none}a:hover{text-decoration:underline}
+    button{font:inherit}
+    .topbar{position:sticky;top:0;z-index:20;background:rgba(16,19,17,.88);backdrop-filter:blur(16px);border-bottom:1px solid rgba(183,243,107,.13)}
+    .topbar-inner{max-width:var(--max);margin:auto;padding:13px 28px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .brand{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:-.03em}.brand-mark{width:29px;height:29px;border-radius:9px;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-weight:950;font-size:17px;box-shadow:0 0 25px rgba(183,243,107,.18)}
+    .top-meta{display:flex;align-items:center;gap:9px;flex-wrap:wrap;justify-content:flex-end}
+    .pill{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:999px;padding:5px 10px;color:var(--muted);font-size:11px;font-weight:750;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+    .pill.lime{border-color:rgba(183,243,107,.38);background:rgba(183,243,107,.09);color:var(--accent-2)}
+    .pill.blue{border-color:rgba(141,200,255,.35);background:rgba(141,200,255,.08);color:var(--blue)}
+    .layout{max-width:var(--max);margin:0 auto;padding:32px 28px 80px;display:grid;grid-template-columns:245px minmax(0,1fr);gap:38px;align-items:start}
+    .sidebar{position:sticky;top:78px;max-height:calc(100vh - 100px);overflow:auto;padding:17px 14px;border:1px solid var(--line);border-radius:16px;background:rgba(23,29,25,.75)}
+    .side-label{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);font-weight:800;margin:3px 9px 10px}
+    .toc{display:grid;gap:3px}.toc a{display:block;color:var(--muted);padding:7px 9px;border-radius:8px;font-size:12px;line-height:1.35}.toc a:hover{background:var(--panel-3);color:var(--text);text-decoration:none}
+    .toc .sub{padding-left:20px;font-size:11px;color:var(--soft)}.side-note{margin:17px 8px 4px;padding-top:14px;border-top:1px solid var(--line);font-size:11px;color:var(--soft)}
+    main{min-width:0}.hero{position:relative;overflow:hidden;padding:38px 38px 35px;border:1px solid rgba(183,243,107,.27);border-radius:24px;background:linear-gradient(125deg,rgba(183,243,107,.12),rgba(183,243,107,.025) 46%,rgba(141,200,255,.07)),var(--panel);box-shadow:var(--shadow)}
+    .hero:after{content:"";position:absolute;right:-90px;top:-145px;width:420px;height:420px;border-radius:50%;border:1px solid rgba(183,243,107,.12);box-shadow:0 0 0 36px rgba(183,243,107,.025),0 0 0 75px rgba(183,243,107,.018);pointer-events:none}
+    .eyebrow{display:flex;align-items:center;gap:9px;color:var(--accent-2);font-size:11px;font-weight:850;letter-spacing:.14em;text-transform:uppercase}
+    h1{position:relative;z-index:1;margin:18px 0 10px;font-size:clamp(34px,5vw,58px);line-height:1.05;letter-spacing:-.055em;max-width:850px}
+    .hero p{position:relative;z-index:1;max-width:760px;margin:0;color:#bdcbbf;font-size:16px}
+    .hero-grid{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:9px;margin-top:27px}
+    .hero-stat{min-width:130px;padding:11px 13px;border:1px solid rgba(255,255,255,.09);border-radius:12px;background:rgba(8,12,9,.27)}.hero-stat b{display:block;font-size:15px;color:var(--text)}.hero-stat span{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em}
+    .intro-strip{display:grid;grid-template-columns:1.2fr 1fr;gap:14px;margin:18px 0 36px}.notice{padding:16px 18px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}.notice strong{display:block;margin-bottom:4px}.notice p{margin:0;color:var(--muted);font-size:13px}.notice.key{border-color:rgba(183,243,107,.28);background:linear-gradient(120deg,rgba(183,243,107,.08),transparent 80%),var(--panel)}
+    section{margin:0 0 44px;scroll-margin-top:88px}.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:17px;padding-bottom:13px;border-bottom:1px solid var(--line)}.section-head h2{margin:0;font-size:25px;line-height:1.15;letter-spacing:-.035em}.section-head p{max-width:480px;margin:0;color:var(--muted);font-size:12px;text-align:right}
+    h3{margin:24px 0 10px;font-size:17px;letter-spacing:-.02em}h4{margin:0 0 6px;font-size:14px}p{margin:8px 0 13px}.muted{color:var(--muted)}.small{font-size:12px}.tiny{font-size:11px;color:var(--soft)}
+    .grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.grid-4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px}
+    .card{padding:17px 18px;border:1px solid var(--line);border-radius:var(--radius);background:linear-gradient(145deg,rgba(255,255,255,.025),transparent 50%),var(--panel)}.card p:last-child{margin-bottom:0}.card .tag{display:inline-block;margin-bottom:10px;color:var(--accent-2);font-size:10px;font-weight:850;letter-spacing:.12em;text-transform:uppercase}.card.blue .tag{color:var(--blue)}.card.amber .tag{color:var(--amber)}.card.red .tag{color:var(--red)}
+    .callout{padding:14px 17px;border-left:3px solid var(--accent);border-radius:0 12px 12px 0;background:rgba(183,243,107,.07);color:#dbe8db;margin:15px 0}.callout.warning{border-color:var(--amber);background:rgba(255,209,138,.07)}.callout.danger{border-color:var(--red);background:rgba(255,157,157,.07)}
+    .table-wrap{overflow:auto;border:1px solid var(--line);border-radius:14px;background:var(--panel)}table{width:100%;border-collapse:collapse;min-width:650px}th,td{text-align:left;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line);font-size:12px}th{position:sticky;top:0;background:var(--panel-3);color:var(--accent-2);font-size:10px;letter-spacing:.1em;text-transform:uppercase}td{color:#d5e0d7}tr:last-child td{border-bottom:0}td strong{color:var(--text)}
+    .status{font-size:10px;font-weight:850;letter-spacing:.08em;text-transform:uppercase;border-radius:5px;padding:3px 6px;white-space:nowrap}.must{color:var(--accent-2);background:rgba(183,243,107,.1)}.should{color:var(--blue);background:rgba(141,200,255,.1)}.could{color:var(--amber);background:rgba(255,209,138,.1)}.out{color:#b4beb7;background:rgba(180,190,183,.1)}
+    .flow{display:flex;align-items:stretch;gap:8px;flex-wrap:wrap;margin:15px 0}.flow-step{flex:1 1 125px;min-width:110px;padding:13px 12px;text-align:center;border:1px solid var(--line);border-radius:11px;background:var(--panel-2)}.flow-step b{display:block;font-size:12px}.flow-step span{display:block;margin-top:4px;font-size:10px;color:var(--muted)}.flow-arrow{display:grid;place-items:center;color:var(--accent);font-size:18px;min-width:10px}
+    .arch{padding:20px;border:1px solid var(--line);border-radius:18px;background:var(--panel)}.arch-row{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}.arch-box{flex:1 1 170px;max-width:270px;padding:15px;border:1px solid var(--line);border-radius:12px;background:var(--panel-2);text-align:center}.arch-box.accent{border-color:rgba(183,243,107,.4);background:rgba(183,243,107,.06)}.arch-box b{display:block;font-size:13px}.arch-box span{display:block;margin-top:5px;font-size:11px;color:var(--muted)}.arch-arrow{text-align:center;color:var(--accent);padding:10px;font-size:20px}.arch-sub{margin:12px auto 0;max-width:900px;padding:12px;border:1px dashed var(--line);border-radius:10px;text-align:center;font-size:11px;color:var(--muted)}
+    .code{padding:13px 15px;border:1px solid #3a4b40;border-radius:12px;background:#0c100d;color:#d4ecd9;font:11px/1.65 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;overflow:auto}.code .comment{color:#7d9885}.code .key{color:var(--accent-2)}
+    .stack-name{display:flex;align-items:center;gap:9px}.stack-icon{width:30px;height:30px;border-radius:9px;background:var(--panel-3);display:grid;place-items:center;color:var(--accent-2);font-size:12px;font-weight:900}.why{margin-top:8px;padding-top:9px;border-top:1px solid var(--line);font-size:11px;color:var(--muted)}
+    .priority-list{display:grid;gap:9px}.priority-row{display:grid;grid-template-columns:90px 1fr;gap:12px;padding:13px 15px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}.priority-row b{font-size:12px}.priority-row p{margin:0;color:var(--muted);font-size:12px}
+    .timeline{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}.day{padding:12px 11px;border:1px solid var(--line);border-radius:12px;background:var(--panel);min-height:180px}.day .num{display:inline-grid;place-items:center;width:25px;height:25px;border-radius:8px;background:var(--accent);color:var(--accent-ink);font-weight:900;font-size:11px}.day h4{margin:10px 0 7px}.day p{font-size:11px;line-height:1.5;color:var(--muted);margin:0}.day .deliver{margin-top:10px;padding-top:8px;border-top:1px solid var(--line);font-size:10px;color:var(--accent-2)}
+    .checklist{display:grid;gap:8px}.check{display:grid;grid-template-columns:18px 1fr;gap:9px;align-items:start;font-size:12px;color:#d8e2da}.check:before{content:"✓";display:grid;place-items:center;width:17px;height:17px;border-radius:5px;background:rgba(183,243,107,.13);color:var(--accent-2);font-size:11px;font-weight:900}
+    details{border:1px solid var(--line);border-radius:12px;background:var(--panel);margin:9px 0}summary{cursor:pointer;padding:13px 15px;color:var(--text);font-weight:750;font-size:12px}details[open] summary{border-bottom:1px solid var(--line)}.detail-body{padding:13px 15px;color:var(--muted);font-size:12px}.detail-body p:first-child{margin-top:0}
+    .source-list{display:grid;gap:9px}.source{display:grid;grid-template-columns:30px 1fr;gap:10px;padding:11px 13px;border:1px solid var(--line);border-radius:11px;background:var(--panel)}.source .n{color:var(--accent);font:12px var(--mono);padding-top:2px}.source a{font-size:12px;font-weight:750}.source p{margin:3px 0 0;color:var(--muted);font-size:11px}
+    .footer{margin-top:50px;padding:20px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;color:var(--soft);font-size:11px}
+    @media(max-width:1050px){.layout{grid-template-columns:1fr}.sidebar{position:relative;top:auto;max-height:none}.toc{grid-template-columns:repeat(3,minmax(0,1fr))}.side-note{display:none}.timeline{grid-template-columns:repeat(4,minmax(0,1fr))}}
+    @media(max-width:700px){.topbar-inner{padding:10px 15px}.top-meta .pill:not(.lime){display:none}.layout{padding:18px 14px 55px;gap:18px}.hero{padding:27px 22px}.hero:after{opacity:.5}.intro-strip,.grid-2,.grid-3,.grid-4{grid-template-columns:1fr}.section-head{display:block}.section-head p{text-align:left;margin-top:7px}.toc{grid-template-columns:repeat(2,minmax(0,1fr))}.timeline{grid-template-columns:repeat(2,minmax(0,1fr))}.day{min-height:145px}.priority-row{grid-template-columns:78px 1fr}.flow-arrow{transform:rotate(90deg);height:12px;flex-basis:100%}.arch-row{flex-direction:column}.arch-box{width:100%;max-width:none}.footer{display:block}.footer span{display:block;margin:4px 0}}
+    @media print{ :root{--bg:#fff;--panel:#fff;--panel-2:#f7f9f7;--panel-3:#edf2ed;--line:#cbd5cc;--text:#101510;--muted:#4b5c50;--soft:#66756a;--accent:#507b1c;--accent-2:#355c0e;--accent-ink:#fff}body{background:#fff;color:#111;font-size:11px}.topbar,.sidebar{display:none}.layout{display:block;max-width:none;padding:0}.hero,.card,.notice,.arch,.day,.priority-row,details,.source,.table-wrap{break-inside:avoid;box-shadow:none;background:#fff}.hero{border:1px solid #888}.hero p,.muted,td,.check{color:#333}.hero-stat{background:#f5f7f4;border-color:#ddd}.hero-stat b{color:#111}.code{background:#f5f7f5;color:#18251a;border-color:#ccc}a{color:#315c10;text-decoration:underline}.section-head{break-after:avoid}.section-head h2{font-size:20px}section{break-inside:auto;margin-bottom:25px}.flow-step{background:#f7f9f7}.arch-box{background:#f7f9f7}.arch-sub{color:#333}details .detail-body{display:block}summary{color:#111}table{min-width:0}th,td{font-size:9px;padding:7px}.timeline{grid-template-columns:repeat(4,1fr)}.footer{margin-top:20px}}
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand"><span class="brand-mark">E</span><span>MARKETPLACE / PRODUCT SPEC</span></div>
+      <div class="top-meta"><span class="pill lime">ТЗ · v1.0</span><span class="pill">30 ноября 2026</span><span class="pill">7-дневный MVP</span></div>
+    </div>
+  </header>
+  <div class="layout">
+    <aside class="sidebar" aria-label="Содержание документа">
+      <div class="side-label">Навигация по ТЗ</div>
+      <nav class="toc">
+        <a href="#brief">01 · Кратко о проекте</a>
+        <a href="#source">02 · Исходные требования</a>
+        <a href="#scope">03 · Объём и приоритеты</a>
+        <a href="#journeys">04 · Пользовательские сценарии</a>
+        <a href="#scratch">05 · Scratch-to-reveal</a>
+        <a href="#stack">06 · Выбор технологий</a>
+        <a href="#architecture">07 · Архитектура</a>
+        <a href="#data">08 · Модель данных</a>
+        <a href="#api">09 · Контракт API</a>
+        <a href="#design">10 · UI / UX</a>
+        <a href="#security">11 · Безопасность</a>
+        <a href="#quality">12 · Тестирование и приёмка</a>
+        <a href="#plan">13 · План на 7 дней</a>
+        <a href="#ai">14 · Работа с AI</a>
+        <a href="#delivery">15 · Что сдаём</a>
+        <a href="#out">16 · Что не делаем</a>
+        <a href="#sources">17 · Источники и решения</a>
+      </nav>
+      <div class="side-note">Документ предназначен для последовательной разработки проекта и объяснения принятых решений на техническом интервью.</div>
+    </aside>
+
+    <main>
+      <div class="hero">
+        <div class="eyebrow"><span>TECHNICAL ASSIGNMENT</span><span>•</span><span>INTERN PROJECT</span></div>
+        <h1>Eneba Marketplace<br><span style="color:var(--accent)">Техническое задание</span></h1>
+        <p>Разработать компактный full-stack маркетплейс цифровых товаров в визуальном направлении Eneba. Главный критерий — не количество экранов, а цельный, работающий сценарий: найти продукт → сравнить предложения → оформить демо-покупку → безопасно получить цифровой ключ.</p>
+        <div class="hero-grid">
+          <div class="hero-stat"><b>7 дней</b><span>срок исходного задания</span></div>
+          <div class="hero-stat"><b>React + Laravel</b><span>frontend / backend</span></div>
+          <div class="hero-stat"><b>PostgreSQL</b><span>основная база данных</span></div>
+          <div class="hero-stat"><b>REST API</b><span>контракт между слоями</span></div>
+          <div class="hero-stat"><b>Demo payment</b><span>без реальных денег</span></div>
+        </div>
+      </div>
+
+      <div class="intro-strip">
+        <div class="notice key"><strong>Ключевая идея продукта</strong><p>Покупка должна ощущаться завершённой: после успешной демо-оплаты пользователь не просто видит текстовый код, а открывает его через аккуратно реализованную scratch-card механику.</p></div>
+        <div class="notice"><strong>Как читать документ</strong><p>«Обязательно» — требования из PDF Eneba. «Дополнение» — наша продуктовая детализация. «Не входит» — осознанное ограничение, чтобы уложиться в срок.</p></div>
+      </div>
+
+      <section id="brief">
+        <div class="section-head"><h2>01. Кратко о проекте</h2><p>Один демонстрационный marketplace, одна база данных, один deployable backend.</p></div>
+        <div class="grid-2">
+          <div class="card"><span class="tag">Цель</span><h3 style="margin-top:0">Показать цельный full-stack продукт</h3><p class="muted">Пользователь может просматривать товары, искать их, сравнивать предложения продавцов, зарегистрироваться, собрать корзину, завершить тестовую покупку и получить купленный цифровой ключ.</p></div>
+          <div class="card"><span class="tag">Принцип объёма</span><h3 style="margin-top:0">Глубина важнее ширины</h3><p class="muted">В исходном задании разрешены сокращения: несколько функций, сделанных качественно и объяснимо, предпочтительнее большого числа поверхностных функций. Поэтому строим небольшой, но непротиворечивый сценарий.</p></div>
+        </div>
+        <div class="callout"><strong>Граница достоверности:</strong> это учебный демонстрационный маркетплейс с тестовыми данными. Он не подключается к реальным поставщикам Eneba, не продаёт реальные ключи и не принимает реальные платежи. Каталог «полный» в пределах товаров, загруженных в базу этого приложения.</div>
+        <h3>Основной пользовательский путь</h3>
+        <div class="flow" aria-label="Путь покупки">
+          <div class="flow-step"><b>Главная / поиск</b><span>Найти игру</span></div><div class="flow-arrow">→</div>
+          <div class="flow-step"><b>Страница товара</b><span>Сравнить офферы</span></div><div class="flow-arrow">→</div>
+          <div class="flow-step"><b>Корзина</b><span>Проверить цену</span></div><div class="flow-arrow">→</div>
+          <div class="flow-step"><b>Checkout</b><span>Требуется вход</span></div><div class="flow-arrow">→</div>
+          <div class="flow-step"><b>Демо-оплата</b><span>Без списания денег</span></div><div class="flow-arrow">→</div>
+          <div class="flow-step"><b>Мои покупки</b><span>Открыть ключ</span></div>
+        </div>
+      </section>
+
+      <section id="source">
+        <div class="section-head"><h2>02. Исходные требования Eneba</h2><p>Сохранены ограничения и обязательные результаты из предоставленного PDF «Eneba Intern Assignment 2027».</p></div>
+        <div class="callout">Срок — 7 дней с момента получения задания. AI и agentic coding прямо поощряются. Полная история общения с AI обязательна. Кандидат должен уметь объяснить свой код и обосновать выбранные scope, архитектуру и модель данных.</div>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Требование PDF</th><th>Как реализуем в проекте</th><th>Приоритет</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Store</strong><br>Каталог всех товаров, фильтры, сортировка, поиск</td><td>Каталог из PostgreSQL с пагинацией, фильтрами по платформе, региону и цене; сортировка только по разрешённым полям.</td><td><span class="status must">Must</span></td></tr>
+            <tr><td><strong>Homepage</strong><br>Блоки получают содержимое из backend / БД</td><td>Hero, бестселлеры и скидки формируются backend-провайдерами из записей БД. Frontend рендерит ответ API, а не хранит текст/товары в коде.</td><td><span class="status must">Must</span></td></tr>
+            <tr><td><strong>Search</strong><br>Поиск из любой точки, частичные совпадения и опечатки</td><td>Общая поисковая строка в шапке; exact / prefix / substring, затем fuzzy matching через PostgreSQL pg_trgm.</td><td><span class="status must">Must</span></td></tr>
+            <tr><td><strong>Product page</strong><br>Данные товара и предложения нескольких продавцов</td><td>Страница игры плюс таблица офферов: продавец, цена, платформа, регион, условия и доступность.</td><td><span class="status must">Must</span></td></tr>
+            <tr><td><strong>Checkout</strong><br>Корзина, оплата, выдача купленного ключа</td><td>Корзина, повторная серверная проверка цены/остатка, demo payment, назначение тестового ключа и страница покупки.</td><td><span class="status must">Must</span></td></tr>
+            <tr><td><strong>Authentication</strong><br>Регистрация, вход; checkout и история заказов защищены</td><td>Laravel Sanctum SPA authentication с cookie-сессией и CSRF. API заказов доступно только владельцу аккаунта.</td><td><span class="status must">Must</span></td></tr>
+            <tr><td><strong>Eneba styling</strong><br>Цвета, типографика, отступы, компоненты</td><td>Единая дизайн-система, визуальные паттерны marketplace, адаптивность. Не копируем закрытые ассеты и исходный код.</td><td><span class="status must">Must</span></td></tr>
+            <tr><td><strong>Технологии</strong><br>React; PHP или Go; REST или GraphQL; любая БД</td><td>React + TypeScript; PHP + Laravel; REST API; PostgreSQL.</td><td><span class="status must">Must</span></td></tr>
+            <tr><td><strong>Deliverables</strong><br>GitHub, публичный URL, полный AI chat history</td><td>Один GitHub-репозиторий, deployed demo URL и полный Markdown-лог prompts + responses.</td><td><span class="status must">Must</span></td></tr>
+          </tbody>
+        </table></div>
+        <p class="tiny">Основание: PDF, стр. 1–2. Схема на стр. 1 показывает путь от Homepage/Search до Product page, Cart, Checkout, Payment и Order + key; styling применяется ко всем экранам.</p>
+      </section>
+
+      <section id="scope">
+        <div class="section-head"><h2>03. Объём проекта и приоритеты</h2><p>Добавляем детали, которые усиливают покупку, доверие и демонстрацию инженерных решений.</p></div>
+        <div class="priority-list">
+          <div class="priority-row"><span class="status must">Must have</span><div><b>Исходный функционал</b><p>Главная, каталог, поиск, карточка товара, сравнение офферов, аккаунт, корзина, checkout, demo payment, история заказов, выдача ключа.</p></div></div>
+          <div class="priority-row"><span class="status must">Must have</span><div><b>Scratch-to-reveal</b><p>Защитный слой, стирание мышью и пальцем, автоматическое открытие при достижении порога, кнопка «Показать код» как доступная альтернатива, копирование и повторный доступ из истории покупок.</p></div></div>
+          <div class="priority-row"><span class="status must">Must have</span><div><b>Надёжность покупки</b><p>Сервер повторно проверяет цену и остаток; оплата идемпотентна; один тестовый ключ не может быть назначен двум заказам; пользователь не может открыть чужой или неоплаченный заказ.</p></div></div>
+          <div class="priority-row"><span class="status should">Should have</span><div><b>Региональная совместимость</b><p>Пользователь вручную задаёт предпочитаемый регион активации. Если оффер предназначен для другого региона, показываем заметное предупреждение до добавления в корзину.</p></div></div>
+          <div class="priority-row"><span class="status should">Should have</span><div><b>Избранное</b><p>Авторизованный пользователь сохраняет товар в список желаний и видит его на отдельной странице.</p></div></div>
+          <div class="priority-row"><span class="status could">Could have</span><div><b>Небольшие улучшения UX</b><p>«Недавно просмотренные», toast-уведомления, пустые состояния, скелетоны загрузки, сохранение фильтров в URL, аккуратные анимации.</p></div></div>
+        </div>
+        <h3>Данные для демонстрации</h3>
+        <div class="grid-3">
+          <div class="card"><span class="tag">Каталог</span><h3 style="margin-top:0">20–30 товаров</h3><p class="muted small">Достаточно для реального каталога, сортировки, фильтров и поиска. Весь набор загружается seeders в БД.</p></div>
+          <div class="card"><span class="tag">Marketplace</span><h3 style="margin-top:0">3 тестовых продавца</h3><p class="muted small">На часть товаров — 2–3 разных предложения, чтобы сравнение цен и условий было видно на демонстрации.</p></div>
+          <div class="card"><span class="tag">Inventory</span><h3 style="margin-top:0">Тестовые ключи</h3><p class="muted small">Только явно недействительные коды с префиксом DEMO-. Реальные активационные ключи не использовать.</p></div>
+        </div>
+      </section>
+
+      <section id="journeys">
+        <div class="section-head"><h2>04. Пользовательские сценарии</h2><p>Нужно проектировать не отдельные экраны, а законченные состояния и переходы между ними.</p></div>
+        <h3>Сценарий A — поиск и сравнение</h3>
+        <div class="flow"><div class="flow-step"><b>Шапка сайта</b><span>Поиск с любой страницы</span></div><div class="flow-arrow">→</div><div class="flow-step"><b>Результаты</b><span>Частичное совпадение / typo</span></div><div class="flow-arrow">→</div><div class="flow-step"><b>Товар</b><span>Характеристики игры</span></div><div class="flow-arrow">→</div><div class="flow-step"><b>Offers</b><span>Сравнение продавцов</span></div></div>
+        <h3>Сценарий B — покупка</h3>
+        <div class="flow"><div class="flow-step"><b>Добавить оффер</b><span>В корзину</span></div><div class="flow-arrow">→</div><div class="flow-step"><b>Проверка</b><span>Цена и наличие на сервере</span></div><div class="flow-arrow">→</div><div class="flow-step"><b>Войти</b><span>Sanctum session</span></div><div class="flow-arrow">→</div><div class="flow-step"><b>Demo payment</b><span>Явная пометка «без списания»</span></div><div class="flow-arrow">→</div><div class="flow-step"><b>Заказ</b><span>Заказ и назначенный ключ</span></div></div>
+        <h3>Сценарий C — повторное открытие ключа</h3>
+        <div class="flow"><div class="flow-step"><b>Мой аккаунт</b><span>История покупок</span></div><div class="flow-arrow">→</div><div class="flow-step"><b>Выбрать заказ</b><span>Только свои заказы</span></div><div class="flow-arrow">→</div><div class="flow-step"><b>Открыть ключ</b><span>Проверка владельца на API</span></div><div class="flow-arrow">→</div><div class="flow-step"><b>Copy code</b><span>Повторный доступ к тому же ключу</span></div></div>
+        <div class="callout warning"><strong>Важное UX-правило:</strong> пользователь должен видеть цену, валюту, платформу, регион и условия активации до оплаты. Скрытых условий после покупки быть не должно.</div>
+      </section>
+
+      <section id="scratch">
+        <div class="section-head"><h2>05. Особая функция: Scratch-to-reveal</h2><p>Не декоративный трюк, а законченный сценарий безопасной выдачи цифрового товара.</p></div>
+        <div class="grid-2">
+          <div class="card">
+            <span class="tag">Визуальная идея</span>
+            <h3 style="margin-top:0">Карточка с защитным покрытием</h3>
+            <p class="muted">После оплаты вместо обычного текста пользователь видит премиальную карточку: тёмная основа, металлический слой, лёгкая текстура, подсказка «Проведите пальцем или мышью, чтобы стереть защитный слой».</p>
+            <div style="margin-top:15px;padding:18px;border:1px solid rgba(183,243,107,.35);border-radius:16px;background:radial-gradient(circle at 20% 20%,rgba(183,243,107,.12),transparent 45%),linear-gradient(135deg,#26332b,#111713);text-align:center">
+              <div style="font-size:10px;letter-spacing:.16em;color:var(--accent-2);font-weight:850">YOUR DIGITAL REWARD</div>
+              <div style="margin:15px auto 10px;max-width:330px;padding:27px 12px;border:1px solid #78847b;border-radius:11px;background:repeating-linear-gradient(135deg,#b9c0bb 0,#b9c0bb 7px,#8f9991 7px,#8f9991 14px);color:#303b33;font-size:12px;font-weight:900;letter-spacing:.12em;box-shadow:inset 0 1px 5px rgba(255,255,255,.6),0 8px 20px rgba(0,0,0,.22)">SCRATCH TO REVEAL</div>
+              <div style="font:11px var(--mono);color:#dce7dc">•••• •••• •••• ••••</div>
+              <div style="margin-top:11px;font-size:10px;color:#a8b7ab">Пример визуального состояния · код пока не показан</div>
+            </div>
+          </div>
+          <div class="card blue">
+            <span class="tag">Механика взаимодействия</span>
+            <h3 style="margin-top:0">Как это работает</h3>
+            <ol class="muted small" style="padding-left:18px;margin-bottom:0">
+              <li>Ключ уже назначен конкретному order item после успешной demo-оплаты.</li>
+              <li>Frontend получает только статус «ключ доступен», но не сам код.</li>
+              <li>Canvas отображает непрозрачный защитный слой поверх скрытой области карточки.</li>
+              <li>Pointer events обрабатывают мышь, стилус и касание; стирание реализуется композитингом Canvas (`destination-out`).</li>
+              <li>Когда стерто около 60% покрытия, frontend запрашивает ключ у backend.</li>
+              <li>После успешной проверки backend возвращает ключ. Frontend плавно показывает его и кнопку Copy.</li>
+            </ol>
+          </div>
+        </div>
+        <h3>Состояния компонента</h3>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Состояние</th><th>Что видит пользователь</th><th>Правило</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Locked</strong></td><td>Покупка ещё не оплачена / ключ недоступен</td><td>Canvas и кнопка открытия недоступны; API не выдаёт код.</td></tr>
+            <tr><td><strong>Ready</strong></td><td>Карточка с новым защитным слоем и подсказкой</td><td>Ключ не включён в начальный HTML или обычный ответ заказа.</td></tr>
+            <tr><td><strong>Scratching</strong></td><td>Покрытие стирается, появляется прогресс</td><td>Обработка pointerdown / pointermove / pointerup; повторные запросы не запускаются.</td></tr>
+            <tr><td><strong>Revealing</strong></td><td>Короткий переход и раскрытие карточки</td><td>Ожидание ответа API; при ошибке показываем повтор действия, а не фиктивный ключ.</td></tr>
+            <tr><td><strong>Revealed</strong></td><td>Код в моноширинном шрифте, Copy, инструкции активации</td><td>Кнопка Copy даёт понятное подтверждение. Тот же владелец может открыть ключ позднее.</td></tr>
+          </tbody>
+        </table></div>
+        <div class="callout danger"><strong>Безопасность важнее анимации.</strong> Слой Canvas не защищает секрет. Пользователь может вызвать API напрямую, поэтому реальная защита — проверка сессии, владельца заказа, статуса оплаты и принадлежности order item на сервере. Эффект стирания только управляет моментом показа в интерфейсе.</div>
+        <h3>Доступность и устройства</h3>
+        <div class="checklist">
+          <div class="check">Работает мышью и касанием; не зависит от наведения.</div>
+          <div class="check">Есть обычная кнопка «Показать код» для клавиатуры и людей, которым неудобно стирать слой.</div>
+          <div class="check">Canvas корректно подстраивается под размеры карточки и device pixel ratio.</div>
+          <div class="check">Учитывается `prefers-reduced-motion`; анимация не мешает получить сам код.</div>
+          <div class="check">При ошибке API карточка не раскрывает случайные данные и показывает понятное сообщение.</div>
+        </div>
+      </section>
+
+      <section id="stack">
+        <div class="section-head"><h2>06. Выбор стека и обоснование</h2><p>Выбор сделан по соответствию исходным ограничениям, зрелости экосистемы и риску уложиться в 7 дней.</p></div>
+        <div class="grid-2">
+          <div class="card"><div class="stack-name"><span class="stack-icon">RE</span><div><h3 style="margin:0">React 19.3 + TypeScript</h3><span class="tiny">Frontend UI</span></div></div><p class="muted small">Компонентный интерфейс с отдельными страницами и переиспользуемыми блоками. TypeScript помогает ловить несоответствия типов в моделях API, offer, order и user до запуска приложения.</p><div class="why">Почему: React прямо требуется в исходном задании; TypeScript рекомендован в нём же. Версия 19.3 — актуальная стабильная ветка на дату документа.</div></div>
+          <div class="card"><div class="stack-name"><span class="stack-icon">V</span><div><h3 style="margin:0">Vite 8.4</h3><span class="tiny">Frontend build / dev server</span></div></div><p class="muted small">Быстрый локальный dev server и production build. Используется стандартный React + TypeScript template; собранные ассеты обслуживает Laravel.</p><div class="why">Почему: актуальная поддерживаемая ветка Vite 8.4 опубликована 26 ноября 2026 года. Версии фиксируются lock-файлом.</div></div>
+          <div class="card"><div class="stack-name"><span class="stack-icon">PHP</span><div><h3 style="margin:0">PHP 8.3+ / Laravel 13</h3><span class="tiny">Backend / REST API</span></div></div><p class="muted small">Laravel берёт на себя маршруты, валидацию, сессии, аутентификацию, миграции, ORM, rate limiting, транзакции и тестовый HTTP-контур.</p><div class="why">Почему вместо Go: оба варианта разрешены. Для небольшого одиночного проекта Laravel уменьшает объём инфраструктурного кода и позволяет сосредоточиться на бизнес-логике. Это выбор по сроку и встроенным возможностям, а не утверждение, что Go хуже.</div></div>
+          <div class="card"><div class="stack-name"><span class="stack-icon">PG</span><div><h3 style="margin:0">PostgreSQL 17</h3><span class="tiny">Primary database</span></div></div><p class="muted small">Реляционная база для пользователей, каталога, предложений, остатков ключей, заказов и платежных статусов. Чёткие foreign keys, unique constraints и транзакции.</p><div class="why">Почему: товары, офферы, продавцы и заказы имеют явные связи; для покупки важны атомарность и ограничения целостности. Версия 17 выбрана консервативно: она поддерживается Neon и давно используется в production, в отличие от только что вышедшей PostgreSQL 19.</div></div>
+          <div class="card"><div class="stack-name"><span class="stack-icon">SC</span><div><h3 style="margin:0">Laravel Sanctum</h3><span class="tiny">SPA session auth</span></div></div><p class="muted small">Cookie-based session authentication для first-party SPA, CSRF-защита и стандартные Laravel session tools. Access token в localStorage не нужен.</p><div class="why">Почему: React и Laravel развёрнуты на одном origin; это упрощает cookie, CSRF и CORS-конфигурацию. Для SPA Sanctum использует сессию, а не персональные API-токены.</div></div>
+          <div class="card"><div class="stack-name"><span class="stack-icon">TQ</span><div><h3 style="margin:0">TanStack Query</h3><span class="tiny">Server-state cache</span></div></div><p class="muted small">Запросы к API, кеширование результатов каталога, повторные запросы, loading/error states и invalidation после действий пользователя.</p><div class="why">Почему: данные сервера отделяются от локального UI state. Redux не добавляем без конкретной необходимости.</div></div>
+          <div class="card"><div class="stack-name"><span class="stack-icon">CSS</span><div><h3 style="margin:0">CSS Modules + design tokens</h3><span class="tiny">Styling</span></div></div><p class="muted small">Собственные CSS-переменные для цветов, типографики, сетки, отступов и компонентов; изолированные стили страниц и UI.</p><div class="why">Почему: достаточно для одного приложения и позволяет тщательно проработать визуальный стиль без дополнительного UI-фреймворка.</div></div>
+          <div class="card"><div class="stack-name"><span class="stack-icon">TEST</span><div><h3 style="margin:0">PHPUnit + Vitest</h3><span class="tiny">Automated tests</span></div></div><p class="muted small">Laravel Feature Tests проверяют поведение API и бизнес-правила. Vitest покрывает небольшие frontend-компоненты и вспомогательную логику.</p><div class="why">Почему: основной риск проекта — не красивый компонент, а неправильная выдача ключа и покупка. Поэтому приоритет — backend feature tests.</div></div>
+        </div>
+        <h3>Почему не добавляем ещё больше инструментов</h3>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Не используем в MVP</th><th>Причина</th><th>Чем заменяем</th></tr></thead>
+          <tbody>
+            <tr><td>Microservices</td><td>Несколько независимых сервисов усложнят локальный запуск, деплой, логи и согласование данных. Для данного объёма нет независимой нагрузки, оправдывающей их.</td><td>Модульный монолит Laravel с разделёнными сервисами/слоями.</td></tr>
+            <tr><td>Elasticsearch / отдельный search cluster</td><td>Настройка и эксплуатация отдельного сервиса несоразмерны каталогу из 20–30 тестовых товаров.</td><td>PostgreSQL `pg_trgm` + индексы.</td></tr>
+            <tr><td>Redis</td><td>Нет задачи, для которой Redis обязателен. Дополнительный сервис ухудшает простоту бесплатного деплоя.</td><td>PostgreSQL, стандартный cache driver Laravel.</td></tr>
+            <tr><td>Redux / отдельный глобальный store</td><td>Избыточно для небольшого приложения. Server state и UI state имеют разные задачи.</td><td>TanStack Query для API; React Context/useState для корзины и небольшого UI state.</td></tr>
+            <tr><td>Реальный payment gateway</td><td>Исходное задание разрешает симуляцию и запрещает реальные деньги.</td><td>Явно обозначенный Demo Payment Simulator.</td></tr>
+            <tr><td>Docker Compose для каждого компонента в dev</td><td>Можно добавить позже, но не нужно блокировать первый рабочий вертикальный сценарий.</td><td>Локальные PHP/Node + PostgreSQL; Dockerfile — для одинакового production runtime.</td></tr>
+          </tbody>
+        </table></div>
+        <div class="callout"><strong>Принцип выбора:</strong> сначала используем возможности PostgreSQL и Laravel, которые закрывают реальную задачу. Новый сервис добавляется только тогда, когда есть конкретная проблема, которую он решает.</div>
+      </section>
+
+      <section id="architecture">
+        <div class="section-head"><h2>07. Архитектура приложения</h2><p>Модульный монолит + REST API + React SPA на одном домене. Без искусственного усложнения.</p></div>
+        <div class="arch">
+          <div class="arch-row">
+            <div class="arch-box accent"><b>React SPA</b><span>Pages · Components · Router<br>TanStack Query · TypeScript</span></div>
+            <div class="arch-box"><b>Laravel Web Server</b><span>Отдаёт React build и API<br>Один origin / HTTPS</span></div>
+          </div>
+          <div class="arch-arrow">↕ HTTPS / JSON · Sanctum cookie + CSRF</div>
+          <div class="arch-row">
+            <div class="arch-box"><b>API Controllers</b><span>HTTP input / response</span></div>
+            <div class="arch-box"><b>Form Requests</b><span>Validation / normalization</span></div>
+            <div class="arch-box"><b>API Resources</b><span>Явная форма JSON</span></div>
+          </div>
+          <div class="arch-arrow">↓</div>
+          <div class="arch-row">
+            <div class="arch-box accent"><b>Application Services</b><span>CatalogSearchService<br>HomepageSectionProviders<br>CheckoutService · DemoPaymentService<br>KeyRevealService</span></div>
+            <div class="arch-box"><b>Policies / Middleware</b><span>Ownership · auth · rate limits</span></div>
+          </div>
+          <div class="arch-arrow">↓ Eloquent / SQL transaction</div>
+          <div class="arch-row"><div class="arch-box accent"><b>PostgreSQL</b><span>Users · Products · Offers · Sellers<br>Digital keys · Orders · Payments</span></div></div>
+          <div class="arch-sub">Homepage providers читают отдельные типы блоков из БД. Checkout и назначение ключа выполняются в одной транзакции. Все секреты и ключи остаются на сервере до разрешённой выдачи.</div>
+        </div>
+        <h3>Почему модульный монолит</h3>
+        <p class="muted">Это один backend-процесс и одна БД, но код разделён по ответственности. Для небольшого маркетплейса этого достаточно: проще запускать, тестировать, деплоить и объяснять. Разделять на микросервисы можно было бы при независимом масштабировании, нескольких командах или реальных интеграциях — сейчас этих причин нет.</p>
+        <h3>Предлагаемая структура проекта</h3>
+        <div class="code">marketplace/
+├── app/
+│   ├── Http/Controllers/Api/V1/
+│   ├── Http/Requests/Api/V1/
+│   ├── Http/Resources/Api/V1/
+│   ├── Models/
+│   ├── Policies/
+│   └── Services/
+│       ├── CatalogSearchService.php
+│       ├── Homepage/
+│       ├── CheckoutService.php
+│       ├── DemoPaymentService.php
+│       └── KeyRevealService.php
+├── database/
+│   ├── migrations/
+│   ├── seeders/
+│   └── factories/
+├── resources/
+│   ├── js/                 <span class="comment"># React + TypeScript</span>
+│   │   ├── app/
+│   │   ├── features/
+│   │   ├── components/
+│   │   ├── lib/api/
+│   │   └── styles/
+│   └── views/app.blade.php <span class="comment"># SPA entry</span>
+├── routes/api.php
+├── routes/web.php
+├── tests/Feature/
+├── docs/architecture.md
+├── docs/decisions.md
+├── docs/ai-log.md
+├── .env.example
+└── README.md</div>
+        <p class="tiny">Контроллеры не должны содержать весь бизнес-процесс. Валидация — в Form Requests, правила доступа — в Policies, сериализация JSON — в API Resources, сценарии покупки и выдачи — в отдельных Service-классах. Не создаём Repository Interface для каждой модели «на всякий случай»: Eloquent уже предоставляет слой доступа к данным.</p>
+      </section>
+
+      <section id="data">
+        <div class="section-head"><h2>08. Модель данных</h2><p>Минимальная схема для товара, нескольких продавцов, цифрового инвентаря и заказов.</p></div>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Таблица</th><th>Основные поля</th><th>Назначение / связи</th></tr></thead>
+          <tbody>
+            <tr><td><strong>users</strong></td><td>id, name, email, password, preferred_region, created_at</td><td>Аккаунты покупателей. Пароль хранится только в виде хеша.</td></tr>
+            <tr><td><strong>products</strong></td><td>id, slug, title, description, category, image_path, is_active</td><td>Каталог игр/цифровых продуктов. Один продукт может иметь несколько офферов.</td></tr>
+            <tr><td><strong>sellers</strong></td><td>id, name, description, is_active</td><td>Демонстрационные продавцы marketplace.</td></tr>
+            <tr><td><strong>offers</strong></td><td>id, product_id, seller_id, platform, region, price_minor, currency, activation_note, is_active</td><td>Предложение конкретного продавца на конкретный товар; цена в минимальных единицах валюты, например евроцентах.</td></tr>
+            <tr><td><strong>digital_keys</strong></td><td>id, offer_id, encrypted_code, code_fingerprint, status, order_item_id (nullable, UNIQUE), assigned_at, revealed_at</td><td>Одна запись — один тестовый ключ. Зашифрованный текст, уникальный fingerprint для защиты от дубликатов, статусы available/assigned.</td></tr>
+            <tr><td><strong>homepage_sections</strong></td><td>id, type, title, position, config_json, is_active</td><td>Порядок и конфигурация секций главной страницы. Контент подтягивается провайдерами из БД.</td></tr>
+            <tr><td><strong>favorites</strong></td><td>user_id, product_id, created_at</td><td>Связь многие-ко-многим; уникальная пара user_id + product_id.</td></tr>
+            <tr><td><strong>orders</strong></td><td>id, user_id, status, total_minor, currency, created_at, paid_at</td><td>Заказ покупателя. Статусы: pending_payment, paid, cancelled.</td></tr>
+            <tr><td><strong>order_items</strong></td><td>id, order_id, offer_id, product_title_snapshot, seller_snapshot, platform_snapshot, region_snapshot, unit_price_minor</td><td>Снимок состава и цены на момент покупки; связь с назначенным ключом.</td></tr>
+            <tr><td><strong>payments</strong></td><td>id, order_id, provider, status, idempotency_key, reference, created_at</td><td>Симуляция оплаты. Уникальный idempotency_key не даёт повторно обработать один и тот же успех.</td></tr>
+            <tr><td><strong>key_reveals</strong></td><td>id, digital_key_id, user_id, first_revealed_at</td><td>Аудит первой успешной выдачи ключа. Повторный просмотр остаётся разрешён владельцу заказа.</td></tr>
+          </tbody>
+        </table></div>
+        <h3>Важные правила данных</h3>
+        <div class="grid-2">
+          <div class="card"><h4>Деньги — не float</h4><p class="muted small">Цена хранится integer в минимальных единицах (например, 1299 = €12.99) + ISO currency code. Сумма считается на сервере.</p></div>
+          <div class="card"><h4>Снимок цены в заказе</h4><p class="muted small">После оформления цена/название продавца сохраняются в order_items. Изменение текущего оффера не переписывает старую покупку.</p></div>
+          <div class="card"><h4>Ограничения БД</h4><p class="muted small">Foreign keys, unique constraints, not-null, индексы по slug, связям и status. Дубликат digital key нельзя добавить дважды.</p></div>
+          <div class="card"><h4>Только тестовые коды</h4><p class="muted small">Seeders используют коды вида DEMO-XXXX-XXXX-XXXX, которые заведомо не являются реальными ключами активации.</p></div>
+        </div>
+        <p class="tiny">Корзина в MVP хранится в React Context и localStorage; сохраняются только offer ID и quantity — никогда цена, пароль или цифровой ключ. Между устройствами корзина не синхронизируется; при checkout backend заново читает актуальные данные.</p>
+      </section>
+
+      <section id="api">
+        <div class="section-head"><h2>09. Контракт REST API</h2><p>Версионированный API `/api/v1`. Формат ответа — JSON, ошибки имеют одинаковую структуру.</p></div>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Method / endpoint</th><th>Auth</th><th>Описание</th></tr></thead>
+          <tbody>
+            <tr><td><code>GET /api/v1/homepage</code></td><td>Public</td><td>Упорядоченные homepage sections; каждая секция формируется отдельным backend provider.</td></tr>
+            <tr><td><code>GET /api/v1/products</code></td><td>Public</td><td>Каталог: `q`, `platform`, `region`, `min_price`, `max_price`, `sort`, `page`.</td></tr>
+            <tr><td><code>GET /api/v1/search?q=...</code></td><td>Public</td><td>Общий поиск для шапки и страницы результатов; exact, partial и fuzzy matching.</td></tr>
+            <tr><td><code>GET /api/v1/products/{slug}</code></td><td>Public</td><td>Детали товара и публичные характеристики.</td></tr>
+            <tr><td><code>GET /api/v1/products/{id}/offers</code></td><td>Public</td><td>Список доступных офферов с продавцами, ценой, регионом, платформой и наличием. Никогда не возвращает цифровые ключи.</td></tr>
+            <tr><td><code>POST /api/v1/register</code><br><code>POST /api/v1/login</code><br><code>POST /api/v1/logout</code><br><code>GET /api/v1/me</code></td><td>Mixed</td><td>Регистрация, вход, выход и текущий пользователь через Sanctum session.</td></tr>
+            <tr><td><code>GET /api/v1/favorites</code><br><code>POST /api/v1/favorites</code><br><code>DELETE /api/v1/favorites/{product}</code></td><td>Auth</td><td>Список избранного и добавление/удаление товара.</td></tr>
+            <tr><td><code>POST /api/v1/checkout</code></td><td>Auth</td><td>Создать pending order из выбранных offer IDs. Сервер заново читает актуальные цены и остатки.</td></tr>
+            <tr><td><code>POST /api/v1/demo-payments/{order}/succeed</code></td><td>Auth</td><td>Только демонстрационная оплата: явно помеченный тестовый успех без карты и списания денег.</td></tr>
+            <tr><td><code>GET /api/v1/orders</code><br><code>GET /api/v1/orders/{order}</code></td><td>Auth</td><td>История и детали только собственных заказов. В начальном ответе нет незапрошенного полного кода.</td></tr>
+            <tr><td><code>POST /api/v1/orders/{order}/items/{item}/reveal</code></td><td>Auth</td><td>Проверить владельца, статус paid и связь item с заказом; вернуть тот же назначенный ключ и записать первую выдачу.</td></tr>
+          </tbody>
+        </table></div>
+        <h3>Стандарт ответа и ошибки</h3>
+        <div class="code">{ 
+  "data": { "id": 123, "status": "paid" },
+  "meta": { "request_id": "..." }
+}
+
+{ 
+  "error": {
+    "code": "ORDER_NOT_PAID",
+    "message": "Ключ станет доступен после подтверждения оплаты.",
+    "fields": {}
+  }
+}</div>
+        <p class="tiny">`sort` и любые имена SQL-полей выбираются только из backend allowlist. Не вставлять значения query string непосредственно в raw SQL. Для списка товаров обязательно использовать pagination.</p>
+      </section>
+
+      <section id="design">
+        <div class="section-head"><h2>10. Дизайн и UX-требования</h2><p>Ориентир — текущая структура маркетплейса Eneba, но дизайн, код и контент проекта должны быть самостоятельными.</p></div>
+        <div class="grid-2">
+          <div class="card"><span class="tag">Общая оболочка</span><h3 style="margin-top:0">Шапка на всех страницах</h3><p class="muted small">Логотип проекта, общая поисковая строка, выбор языка/региона (демо), категории, вход/аккаунт и корзина. Поиск не исчезает при переходе между экранами.</p></div>
+          <div class="card"><span class="tag">Главная</span><h3 style="margin-top:0">Секции из ответа backend</h3><p class="muted small">Hero banner, популярные игры, выгодные предложения, категории. Порядок, заголовок и товары приходят из API. Frontend выбирает компонент по типу секции.</p></div>
+          <div class="card"><span class="tag">Каталог</span><h3 style="margin-top:0">Удобное сужение выбора</h3><p class="muted small">Фильтры platform / region / price, сортировка, pagination, число найденных результатов, clear filters, сохранение состояния в URL.</p></div>
+          <div class="card"><span class="tag">Карточка товара</span><h3 style="margin-top:0">Сначала важные условия</h3><p class="muted small">Обложка, название, платформа, регион активации, короткое описание и таблица предложений. Региональный риск показывается до кнопки покупки.</p></div>
+          <div class="card"><span class="tag">Корзина / checkout</span><h3 style="margin-top:0">Без сюрпризов в цене</h3><p class="muted small">Название оффера, seller, цена, валюта и итог. Перед оплатой повторная проверка со стороны backend; при изменении цены пользователь видит обновлённую сумму и подтверждает её.</p></div>
+          <div class="card"><span class="tag">Account</span><h3 style="margin-top:0">Покупки и ключи</h3><p class="muted small">Понятная история со статусами, датой, суммой и кнопкой открытия купленного ключа. Ключ можно открыть повторно только владельцу заказа.</p></div>
+        </div>
+        <h3>Дизайн-система</h3>
+        <div class="grid-3">
+          <div class="card"><h4>Цвет и контраст</h4><p class="muted small">Цвета, фон, поверхности и акцент снимаются с актуальных страниц eneba.com и фиксируются в design tokens до верстки. Не придумывать палитру по памяти; статусы должны отличаться не только цветом.</p></div>
+          <div class="card"><h4>Типографика и ритм</h4><p class="muted small">Ограниченный набор размеров, единая шкала отступов, предсказуемая ширина контейнера, одинаковые состояния кнопок и полей.</p></div>
+          <div class="card"><h4>Состояния</h4><p class="muted small">Loading, empty, error, disabled, success. Skeleton только там, где он помогает; не оставлять пустой экран во время запроса.</p></div>
+        </div>
+        <div class="callout warning"><strong>Референс:</strong> <a href="https://www.eneba.com/" target="_blank" rel="noopener">eneba.com</a>. Берём паттерны цифрового marketplace — глобальный поиск, категории, блоки популярных товаров, карточки и офферы. Не копируем чужой исходный код, логотип, фотографии, тексты и защищённые графические материалы. Для демо использовать собственные/разрешённые изображения и нейтральные заглушки.</div>
+      </section>
+
+      <section id="security">
+        <div class="section-head"><h2>11. Безопасность и целостность покупки</h2><p>Это главный раздел для объяснения, почему приложение — не просто макет.</p></div>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Риск</th><th>Обязательное правило реализации</th><th>Как проверяем</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Подмена цены</strong></td><td>Frontend отправляет offer IDs и quantity, но backend заново загружает offers и рассчитывает итог. Цена из localStorage никогда не считается доверенной.</td><td>Тест: изменить цену в запросе клиента — сумма заказа остаётся серверной.</td></tr>
+            <tr><td><strong>Двойная продажа одного ключа</strong></td><td>Назначение ключей — внутри DB transaction; доступная запись блокируется через `lockForUpdate`; unique relation не позволяет привязать ключ дважды.</td><td>Тест двух попыток покупки последнего ключа: успешно завершается только одна.</td></tr>
+            <tr><td><strong>Повторная обработка оплаты</strong></td><td>У demo payment есть уникальный idempotency key и конечный статус. Повторный вызов не создаёт второй order и не выдаёт второй ключ.</td><td>Дважды вызвать success endpoint; заказ и назначение ключа остаются в одном экземпляре.</td></tr>
+            <tr><td><strong>Чужой заказ (IDOR)</strong></td><td>Каждый endpoint order проверяет user ownership через policy / scoped query. Нельзя полагаться на скрытую кнопку в интерфейсе.</td><td>Пользователь B пробует открыть order пользователя A — получает 403/404 и не получает код.</td></tr>
+            <tr><td><strong>Ключ попал во frontend заранее</strong></td><td>Не включать encrypted или decrypted key в homepage, product, offer, cart и обычный order response. Отдельный reveal endpoint.</td><td>Проверить network response до оплаты и до нажатия «Открыть».</td></tr>
+            <tr><td><strong>Утечка ключа из БД</strong></td><td>Хранить код зашифрованным через Laravel Crypt. APP_KEY держать только в секретах хостинга и не менять между деплоями без процедуры ротации.</td><td>В таблице БД код не читается открытым текстом; после деплоя приложение может его расшифровать.</td></tr>
+            <tr><td><strong>Атака на вход / reveal</strong></td><td>Rate limit на login, search по необходимости и reveal; валидировать входные данные Form Requests; production `APP_DEBUG=false`.</td><td>Проверить 429 при превышении лимита; убедиться, что stack trace не показывается пользователю.</td></tr>
+            <tr><td><strong>XSS / SQL injection</strong></td><td>Не вставлять пользовательский HTML; полагаться на escaping React; запросы — через ORM / параметризованный SQL; сортировка через allowlist.</td><td>Проверить ввод HTML/SQL-подобных строк в поиск, название, формы и query параметры.</td></tr>
+          </tbody>
+        </table></div>
+        <h3>Оплата и выдача — один контролируемый процесс</h3>
+        <div class="code">1. POST /checkout
+   - проверить авторизацию
+   - проверить offer, цену, активность и доступность
+   - создать order(status = pending_payment) + items(price snapshot)
+
+2. POST /demo-payments/{order}/succeed
+   - убедиться, что заказ принадлежит текущему user
+   - проверить idempotency key и статус
+   - начать DB transaction
+   - lock order + выбрать available digital_keys с lockForUpdate
+   - назначить ключ каждому order_item
+   - сохранить payment(status = succeeded), order(status = paid)
+   - commit
+
+3. POST /orders/{order}/items/{item}/reveal
+   - проверить ownership + paid + правильную связь order/item
+   - расшифровать назначенный код на сервере
+   - записать first reveal timestamp / audit
+   - вернуть code текущему владельцу</div>
+        <p class="tiny">Если на шаге назначения нет доступного ключа, транзакция откатывается: нельзя оставить заказ в состоянии «оплачен», если цифровой товар не назначен. Для реального PSP в будущем потребуется отдельная схема обработки подтверждённых webhook-событий; в MVP нет внешнего провайдера.</p>
+      </section>
+
+      <section id="quality">
+        <div class="section-head"><h2>12. Тестирование и критерии приёмки</h2><p>В первую очередь тестируем не пиксели, а права доступа, оплату, остатки и выдачу ключа.</p></div>
+        <h3>Обязательные backend-тесты</h3>
+        <div class="checklist">
+          <div class="check">Гость может просматривать homepage, каталог, товар и публичные офферы.</div>
+          <div class="check">Каталог фильтруется по platform, region, min/max price; сортировка работает предсказуемо и pagination не теряет фильтры.</div>
+          <div class="check">Поиск находит точное название, неполное название и типичную опечатку; при пустом запросе не сканирует весь каталог.</div>
+          <div class="check">Homepage блоки читают данные из БД; при изменении seed/данных API возвращает новый контент без редактирования React-кода.</div>
+          <div class="check">Гость не может создать заказ или запросить список заказов.</div>
+          <div class="check">Нельзя раскрыть ключ для неоплаченного заказа, чужого заказа или item, не принадлежащего указанному order.</div>
+          <div class="check">Успешная demo payment назначает доступный ключ и переводит order в paid.</div>
+          <div class="check">Повторный demo payment не создаёт дополнительную продажу или новый ключ.</div>
+          <div class="check">Попытка купить последний ключ параллельно не приводит к продаже его двум заказам.</div>
+          <div class="check">Product, offer, cart и обычный order API не возвращают полный цифровой код.</div>
+          <div class="check">Владелец оплаченного заказа может раскрыть тот же ключ повторно после обновления страницы.</div>
+        </div>
+        <h3>Frontend и ручная проверка</h3>
+        <div class="grid-2">
+          <div class="card"><h4>Экранные размеры</h4><p class="muted small">Проверить desktop 1440 px, tablet 768 px и mobile 390 px. На узком экране фильтры становятся удобной панелью, таблица офферов адаптируется, кнопки не обрезаются.</p></div>
+          <div class="card"><h4>Scratch UX</h4><p class="muted small">Проверить мышь, touch, быстрые движения, медленное стирание, кнопку альтернативного открытия, ошибку API, повторный вход и копирование кода.</p></div>
+          <div class="card"><h4>Состояния приложения</h4><p class="muted small">Проверить loading, empty search, no stock, unavailable offer, session expired, invalid form, failed demo payment и success screen.</p></div>
+          <div class="card"><h4>Финальный smoke test</h4><p class="muted small">Создать нового пользователя с нуля, пройти весь путь покупки, обновить страницу заказа, повторно открыть ключ и проверить, что другой аккаунт его не увидит.</p></div>
+        </div>
+        <h3>Definition of Done</h3>
+        <div class="callout"><strong>Функция считается готовой, когда:</strong> есть работающий UI и API; есть проверка прав/валидации; нормальное состояние загрузки/ошибки; пройдены связанные тесты; код и решение зафиксированы в Git; разработчик может своими словами объяснить, что изменилось и почему.</div>
+      </section>
+
+      <section id="plan">
+        <div class="section-head"><h2>13. Реалистичный план на 7 дней</h2><p>План отсчитывается от даты начала работы; фактический дедлайн — 7 дней с момента получения исходного задания.</p></div>
+        <div class="timeline">
+          <div class="day"><span class="num">01</span><h4>Каркас и решения</h4><p>Создать Laravel + React/TS + Vite; подключить PostgreSQL; настроить репозиторий, `.env.example`, структуру, дизайн-токены, базовые миграции и seeders.</p><div class="deliver">Результат: приложение запускается локально; схема и первые данные готовы.</div></div>
+          <div class="day"><span class="num">02</span><h4>Главная и каталог</h4><p>Homepage providers; API товаров; карточки и секции; фильтры, сортировка, pagination; состояния загрузки и пустой выдачи.</p><div class="deliver">Результат: гость может просматривать весь seed-каталог.</div></div>
+          <div class="day"><span class="num">03</span><h4>Поиск и product page</h4><p>Общий search bar; partial/fuzzy search; product details; offers нескольких sellers; региональные предупреждения.</p><div class="deliver">Результат: поиск → товар → сравнение офферов.</div></div>
+          <div class="day"><span class="num">04</span><h4>Аккаунт и корзина</h4><p>Sanctum, регистрация, вход/выход, текущая сессия; favorites; cart в Context/localStorage; защита account routes.</p><div class="deliver">Результат: пользователь может войти и собрать заказ.</div></div>
+          <div class="day"><span class="num">05</span><h4>Checkout и ключи</h4><p>Серверная проверка цены; orders/items; demo payment; транзакционное назначение ключа; reveal endpoint; scratch card UI.</p><div class="deliver">Результат: полностью работает покупка и выдача.</div></div>
+          <div class="day"><span class="num">06</span><h4>Тесты и polish</h4><p>Тесты доступа, idempotency, отсутствия ключа до оплаты, остатков; mobile QA; доступность reveal; ошибки, skeletons, README и AI log.</p><div class="deliver">Результат: основные риски закрыты, проект объясним.</div></div>
+          <div class="day"><span class="num">07</span><h4>Deploy и сдача</h4><p>Docker/Render deploy; Neon Postgres; env secrets; production smoke test; GitHub README; публичная ссылка; проверить полный лог AI и письмо-ответ.</p><div class="deliver">Результат: все обязательные deliverables готовы.</div></div>
+        </div>
+        <div class="callout warning"><strong>Правило управления сроком:</strong> к концу 4-го дня уже должен существовать рабочий сквозной путь хотя бы на упрощённом UI. Если срок начинает сжиматься, сначала убираем wishlist и косметические эффекты, но не ломаем оплату, права доступа, ключи и деплой.</div>
+      </section>
+
+      <section id="ai">
+        <div class="section-head"><h2>14. Как работать с AI и не потерять понимание кода</h2><p>AI — ускоритель разработки, но не источник непроверенных решений.</p></div>
+        <h3>Рабочий цикл для каждой задачи</h3>
+        <div class="flow"><div class="flow-step"><b>1. Сформулировать</b><span>Одна задача и критерии</span></div><div class="flow-arrow">→</div><div class="flow-step"><b>2. Попросить план</b><span>Файлы, риски, подход</span></div><div class="flow-arrow">→</div><div class="flow-step"><b>3. Реализовать</b><span>Небольшой diff</span></div><div class="flow-arrow">→</div><div class="flow-step"><b>4. Проверить</b><span>Tests + ручной сценарий</span></div><div class="flow-arrow">→</div><div class="flow-step"><b>5. Объяснить</b><span>Самостоятельно пересказать</span></div><div class="flow-arrow">→</div><div class="flow-step"><b>6. Зафиксировать</b><span>AI log + Git commit</span></div></div>
+        <div class="grid-2">
+          <div class="card"><h3 style="margin-top:0">Что просить у AI</h3><ul class="muted small" style="padding-left:18px;margin-bottom:0"><li>Сначала предложить план и список файлов, а не генерировать весь проект целиком.</li><li>Объяснить, какие данные приходят из API и кто является источником истины.</li><li>Показать крайние случаи и способы проверить их тестами.</li><li>После реализации перечислить изменённые файлы и объяснить каждый важный фрагмент.</li><li>Не придумывать библиотеки и версии; сверяться с официальной документацией.</li></ul></div>
+          <div class="card"><h3 style="margin-top:0">Что делать самому</h3><ul class="muted small" style="padding-left:18px;margin-bottom:0"><li>Проверять git diff и запускать тесты.</li><li>Открывать изменённые файлы и проходить цепочку вызовов.</li><li>Понимать модель данных, авторизацию, транзакцию и выдачу ключа.</li><li>Делать небольшие commits с понятными названиями.</li><li>Не отправлять в AI реальные секреты, `.env`, пароли и токены.</li></ul></div>
+        </div>
+        <h3>Обязательные документы в репозитории</h3>
+        <div class="table-wrap"><table><thead><tr><th>Файл</th><th>Содержимое</th></tr></thead><tbody>
+          <tr><td><code>README.md</code></td><td>Что это за продукт, функциональность, стек, локальный запуск, тестовые аккаунты/демо, ссылка на live demo, ограничения.</td></tr>
+          <tr><td><code>docs/architecture.md</code></td><td>Слои, поток данных, пользовательский сценарий покупки, выдача ключа и схема базы.</td></tr>
+          <tr><td><code>docs/decisions.md</code></td><td>Почему Laravel, PostgreSQL, Sanctum, pg_trgm, модульный монолит; какие альтернативы рассматривались и почему отложены.</td></tr>
+          <tr><td><code>docs/ai-log.md</code></td><td>Полная история общения с агентом: каждый prompt и полный response, по хронологии. Не только краткие summaries.</td></tr>
+        </tbody></table></div>
+        <div class="callout"><strong>Минимальная самопроверка после каждого модуля:</strong> «Могу ли я объяснить входные данные, результат, место бизнес-правила, ошибочные сценарии и тест, который это подтверждает?» Если нет — сначала попросить AI объяснить код простыми словами и проверить понимание, затем переходить дальше.</div>
+      </section>
+
+      <section id="delivery">
+        <div class="section-head"><h2>15. Развёртывание и сдача</h2><p>Демонстрация должна быть доступна по публичной ссылке и переживать перезапуски сервиса.</p></div>
+        <div class="grid-2">
+          <div class="card"><span class="tag">Application</span><h3 style="margin-top:0">Render Free Web Service</h3><p class="muted small">Laravel backend в Docker; production build React/Vite обслуживается Laravel на том же origin. Это упрощает Sanctum cookie/CSRF. В конфигурации включить HTTPS, `APP_ENV=production`, `APP_DEBUG=false`.</p></div>
+          <div class="card"><span class="tag">Database</span><h3 style="margin-top:0">Neon Free PostgreSQL</h3><p class="muted small">Внешняя managed PostgreSQL для постоянных данных. Не хранить заказы, пользователей или ключи в локальных файлах Render: файловая система free instance эфемерна.</p></div>
+        </div>
+        <div class="callout warning"><strong>Ограничения бесплатного тарифа — часть плана:</strong> Render Free Web Service засыпает после 15 минут без входящего трафика; первое открытие после сна может занять около минуты. Бесплатный Render PostgreSQL истекает через 30 дней, поэтому в этой схеме для базы используется Neon. Neon Free включает 100 CU-hours на проект, 1 GB storage на проект и 5 GB public network transfer на проект; compute масштабируется до нуля после 5 минут бездействия. Эти квоты достаточны для маленькой демо-БД, но не для реального production трафика. Бесплатный деплой подходит для тестового задания, но не является production SLA.</div>
+        <h3>Публичная сдача — чек-лист</h3>
+        <div class="checklist">
+          <div class="check">GitHub repository доступен проверяющим; код без секретов и `.env`.</div>
+          <div class="check">Live URL открывается по HTTPS и показывает стартовую страницу.</div>
+          <div class="check">База и seed data переживают перезапуск backend.</div>
+          <div class="check">Тестовый пользователь может зарегистрироваться и купить демо-товар.</div>
+          <div class="check">Полный путь до reveal проверен на опубликованной версии, не только локально.</div>
+          <div class="check">README содержит инструкцию, ограничения demo payment, тестовые данные и обе ссылки.</div>
+          <div class="check">`docs/ai-log.md` содержит полную историю prompts и responses или приложена разрешённая ссылка на conversation.</div>
+          <div class="check">Результаты отправлены ответом на registration email, как требует PDF.</div>
+        </div>
+      </section>
+
+      <section id="out">
+        <div class="section-head"><h2>16. Что сознательно не входит в первую версию</h2><p>Это не забытые функции, а управляемые границы scope.</p></div>
+        <div class="grid-3">
+          <div class="card amber"><span class="tag">Не входит</span><h4>Настоящие платежи</h4><p class="muted small">Stripe/PayPal/банковские карты и реальные списания. Только видимо помеченный demo simulator.</p></div>
+          <div class="card amber"><span class="tag">Не входит</span><h4>Реальные поставщики</h4><p class="muted small">Интеграции с API реальных продавцов, live stock feeds и внешняя синхронизация цен.</p></div>
+          <div class="card amber"><span class="tag">Не входит</span><h4>Панель продавца</h4><p class="muted small">Регистрация продавца, KYC, управление товарами, выплаты и система комиссий.</p></div>
+          <div class="card amber"><span class="tag">Не входит</span><h4>Админ-панель CMS</h4><p class="muted small">Секции главной страницы и каталог управляются seed data / БД. Отдельный back-office не нужен для MVP.</p></div>
+          <div class="card amber"><span class="tag">Не входит</span><h4>Возвраты и споры</h4><p class="muted small">Возврат денег, dispute workflows, chargebacks и сложные бизнес-правила real marketplace.</p></div>
+          <div class="card amber"><span class="tag">Не входит</span><h4>Рекомендации и real-time</h4><p class="muted small">ML-рекомендации, персонализация на основе поведения, websockets, сложная аналитика и отдельные search clusters.</p></div>
+        </div>
+        <div class="callout">Если базовый сценарий и тесты готовы раньше срока, сначала улучшаем качество и доступность существующих функций. Не добавляем новую подсистему только ради впечатляющего списка технологий.</div>
+      </section>
+
+      <section id="sources">
+        <div class="section-head"><h2>17. Источники, проверка и решения</h2><p>Версии и особенности платформ сверены на 30 ноября 2026 года. Там, где спецификация делает вывод или ограничивает scope, это обозначено отдельно.</p></div>
+        <div class="source-list">
+          <div class="source"><div class="n">01</div><div><a href="https://laravel.com/framework/docs/releases" target="_blank" rel="noopener">Laravel 13 — Release Notes / Support Policy</a><p>Официальная таблица версий: Laravel 13 выпущен 17 марта 2026 года, требует PHP 8.3+, указаны сроки bug fixes и security fixes.</p></div></div>
+          <div class="source"><div class="n">02</div><div><a href="https://laravel.com/framework/docs/sanctum" target="_blank" rel="noopener">Laravel Sanctum — SPA Authentication</a><p>Официальное описание cookie-based SPA session, CSRF и требования общего top-level domain для SPA и API.</p></div></div>
+          <div class="source"><div class="n">03</div><div><a href="https://react.dev/versions" target="_blank" rel="noopener">React Versions</a><p>Официальная страница версий React; на дату документа последняя ветка — 19.3.</p></div></div>
+          <div class="source"><div class="n">04</div><div><a href="https://vite.dev/releases" target="_blank" rel="noopener">Vite Releases</a><p>Официальная политика поддерживаемых веток Vite; текущая регулярная ветка — 8.4.</p></div></div>
+          <div class="source"><div class="n">05</div><div><a href="https://www.postgresql.org/docs/current/pgtrgm.html" target="_blank" rel="noopener">PostgreSQL pg_trgm</a><p>Официальная документация о trigram similarity, операторах и GIN/GiST индексах для fuzzy search и LIKE/ILIKE.</p></div></div>
+          <div class="source"><div class="n">06</div><div><a href="https://laravel.com/framework/docs/encryption" target="_blank" rel="noopener">Laravel Encryption</a><p>Официальные методы encryptString / decryptString, MAC-проверка и роль APP_KEY. Потеря ключа шифрования означает невозможность прочитать ранее зашифрованные данные.</p></div></div>
+          <div class="source"><div class="n">07</div><div><a href="https://laravel.com/framework/docs/queries" target="_blank" rel="noopener">Laravel Query Builder — Pessimistic Locking</a><p>Документация lockForUpdate и рекомендация использовать блокировки внутри транзакции.</p></div></div>
+          <div class="source"><div class="n">08</div><div><a href="https://laravel.com/framework/docs/rate-limiting" target="_blank" rel="noopener">Laravel Rate Limiting</a><p>Встроенная абстракция ограничения частоты запросов.</p></div></div>
+          <div class="source"><div class="n">09</div><div><a href="https://laravel.com/framework/docs/testing" target="_blank" rel="noopener">Laravel Testing</a><p>Официальное описание Unit / Feature tests и встроенной поддержки PHPUnit/Pest.</p></div></div>
+          <div class="source"><div class="n">10</div><div><a href="https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html" target="_blank" rel="noopener">OWASP Password Storage Cheat Sheet</a><p>Рекомендации по хранению паролей: Argon2id / bcrypt / PBKDF2; не хранить пароли в открытом виде и не использовать быстрый SHA-256 как password hash.</p></div></div>
+          <div class="source"><div class="n">11</div><div><a href="https://render.com/docs/free" target="_blank" rel="noopener">Render — Free Instance Limitations</a><p>Официальные ограничения Free: idle spin-down через 15 минут, эфемерная файловая система, бесплатный PostgreSQL истекает через 30 дней.</p></div></div>
+          <div class="source"><div class="n">12</div><div><a href="https://render.com/docs/deploy-php-laravel-docker" target="_blank" rel="noopener">Render — Deploy a PHP Web App with Laravel and Docker</a><p>Официальный путь деплоя Laravel на Render через Docker и PostgreSQL. Пример документации использует Laravel 11; в проекте применяется актуальная Laravel 13 с совместимым Dockerfile.</p></div></div>
+          <div class="source"><div class="n">13</div><div><a href="https://neon.com/docs/introduction/plans" target="_blank" rel="noopener">Neon — Free plan / Plans</a><p>По состоянию на 29 ноября 2026 Free: 100 CU-hours на проект, 1 GB storage на проект, 5 GB public network transfer на проект; autoscaling до 2 CU и scale-to-zero после 5 минут. Поддерживаемые версии PostgreSQL включают 17.12 (сверено по changelog ноября 2026). Перед деплоем проверить текущие квоты в аккаунте.</p></div></div>
+          <div class="source"><div class="n">14</div><div><a href="https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/globalCompositeOperation" target="_blank" rel="noopener">MDN — Canvas globalCompositeOperation</a><p>Описание режима `destination-out`, который удаляет пиксели верхнего canvas-слоя при рисовании по нему.</p></div></div>
+          <div class="source"><div class="n">15</div><div><a href="https://www.eneba.com/" target="_blank" rel="noopener">Eneba — официальный сайт</a><p>Визуальный и информационный ориентир marketplace: поиск, категории, популярные товары, карточки и навигация. Конкретный дизайн приложения должен быть самостоятельным.</p></div></div>
+          <div class="source"><div class="n">16</div><div><a href="https://tanstack.com/query/latest/docs/framework/react/overview" target="_blank" rel="noopener">TanStack Query — React overview</a><p>Официальная документация по fetching, caching, synchronizing and updating server state.</p></div></div>
+          <div class="source"><div class="n">17</div><div><a href="https://laravel.com/framework/docs/vite" target="_blank" rel="noopener">Laravel — Vite asset bundling</a><p>Официальный способ подключить React plugin и Vite entry point в Laravel-приложении; это позволяет держать SPA и REST API на одном origin.</p></div></div>
+          <div class="source"><div class="n">18</div><div><a href="https://github.com/laravel/vite-plugin/blob/3.x/UPGRADE.md" target="_blank" rel="noopener">Laravel Vite Plugin 3.x upgrade notes</a><p>Ветки плагина 3.x добавили поддержку Vite 8 — важная проверка совместимости выбранной связки.</p></div></div>
+        </div>
+        <h3>Решения, которые нужно сохранить в `docs/decisions.md`</h3>
+        <div class="table-wrap"><table><thead><tr><th>Решение</th><th>Краткое обоснование</th></tr></thead><tbody>
+          <tr><td>Laravel 13 вместо Go</td><td>Обе технологии разрешены. Laravel выбран, потому что встроенные auth, validation, ORM, migrations, transactions и тестовый контур экономят время в 7-дневной задаче.</td></tr>
+          <tr><td>REST вместо GraphQL</td><td>У интерфейса известные страницы и простые ресурсы; REST легче описать, тестировать и объяснить в этом проекте.</td></tr>
+          <tr><td>PostgreSQL вместо NoSQL</td><td>Связи, ограничения и атомарная покупка важнее гибкой схемы документов; SQL-транзакции нужны для назначения инвентаря.</td></tr>
+          <tr><td>pg_trgm вместо отдельного search engine</td><td>Для малого учебного каталога встроенного fuzzy matching достаточно; меньше сервисов и настроек.</td></tr>
+          <tr><td>Sanctum cookie auth</td><td>SPA и API на одном origin; используем session + CSRF, не помещаем bearer token в localStorage.</td></tr>
+          <tr><td>Demo payments</td><td>Соответствует исходному требованию, не собирает карточные данные и не создаёт реальных финансовых обязательств.</td></tr>
+          <tr><td>Scratch reveal UI + отдельная серверная авторизация</td><td>Анимация улучшает опыт, но не считается механизмом контроля доступа. Секрет выдаётся только backend после проверки.</td></tr>
+        </tbody></table></div>
+        <div class="callout"><strong>Статус документа:</strong> ТЗ v1.0 готово как основа реализации. Перед началом разработки не расширять обязательный scope без необходимости. Если в официальном окружении окажутся недоступны выбранные версии или free-tier лимиты изменятся, корректировать только инфраструктурный вариант, сохраняя React + PHP/Go + REST/GraphQL и обязательный путь покупки.</div>
+      </section>
+
+      <footer class="footer"><span>ENEBA MARKETPLACE · TECHNICAL SPECIFICATION · v1.0</span><span>Подготовлено для последовательной разработки и защиты решений на интервью</span><span>30.11.2026</span></footer>
+    </main>
+  </div>
+</body>
+</html>

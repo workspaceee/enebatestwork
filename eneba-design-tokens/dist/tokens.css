@@ -1,0 +1,618 @@
+/**
+ * Eneba design tokens: CSS custom properties (generated, do not edit by hand).
+ * Measured on eneba.com 2026-11-30. Source of truth: src/tokens.source.mjs
+ * Usage: import 'eneba-design-tokens/dist/tokens.css' then var(--en-bg-page)
+ */
+:root {
+
+  /* ===== color ===== */
+  --en-color-purple-100: #ece5fa; /* Loyalty gradient end */
+  --en-color-purple-300: #c5b1f1; /* Avatar ring, light lavender accents */
+  --en-color-purple-500: #7a4edf; /* Skeleton base (used at 50% opacity), promo gradient end */
+  --en-color-purple-600: #5825cc; /* Raised surface: filter panel, featured-offer box, mobile menu, bottom sheet */
+  --en-color-purple-700: #4618ac; /* BRAND page background (body) */
+  --en-color-purple-800: #3c1395; /* Gradient end / thin dividers */
+  --en-color-purple-850: #351183; /* Surface: checkout panels, notice box, checkout header, select menu */
+  --en-color-purple-900: #2c0e6c; /* Filter chip bg, gradient start */
+  --en-color-purple-950: #1f0a4d; /* Deepest purple: product-card body, input inset shadow, footer base */
+  --en-color-lavender-50: #f4f4f6; /* Near-white hover bg on white menus */
+  --en-color-lavender-200: #dcd8e6; /* Soft text: nav links, descriptions, checkbox border */
+  --en-color-lavender-400: #b3aac9; /* Muted text: "From", placeholders, select values */
+  --en-color-ink-700: #4b4162; /* Dark text on light tags */
+  --en-color-ink-900: #211d2c; /* Tooltip background */
+  --en-color-yellow-100: #fef8dc; /* Yellow tint */
+  --en-color-yellow-300: #fce473; /* Light yellow (tags, highlights) */
+  --en-color-yellow-500: #fad318; /* PRIMARY ACCENT: CTA buttons, links, checked controls */
+  --en-color-yellow-600: #f0a613; /* Primary hover / focus, link hover */
+  --en-color-yellow-700: #d7930e; /* Primary active (pressed) */
+  --en-color-yellow-800: #cc6d0e; /* Orange (ribbon fold, orange tag) */
+  --en-color-teal-50: #e9fbf7; /* Teal tint */
+  --en-color-teal-200: #8febd3; /* Light teal */
+  --en-color-teal-300: #63e3c2; /* Cashback ribbon bg, NEW badge, cashback card border */
+  --en-color-teal-400: #3ddcb3; /* Input focus outline, positive numbers */
+  --en-color-teal-500: #23c299; /* SUCCESS / region OK ("GLOBAL"), active checkout step, spinner */
+  --en-color-teal-600: #1da086; /* Success hover */
+  --en-color-teal-700: #1c8482; /* Teal text on light bg */
+  --en-color-pink-200: #f5c2d0; /* Pink tint */
+  --en-color-pink-300: #f0a3b8; /* Pink light */
+  --en-color-pink-400: #ec88a4; /* Pink soft */
+  --en-color-pink-500: #e76a8c; /* REGION RESTRICTED text ("EUROPE", "ARGENTINA"), pink button, weekend */
+  --en-color-pink-600: #e0426e; /* Promo gradient start */
+  --en-color-pink-700: #d32252; /* Pink-button hover, cart count badge, promo gradient */
+  --en-color-pink-800: #a21a4a; /* Promo gradient dark */
+  --en-color-red-500: #eb002e; /* Sale ribbon */
+  --en-color-red-600: #d02d31; /* Error / strong red text */
+  --en-color-red-900: #99001f; /* Ribbon 3D shadow */
+  --en-color-lime-500: #84e916; /* Discount "-67%" and "11% Cashback" text */
+  --en-color-white: #ffffff; /* Primary text, outline-button border */
+  --en-color-black: #000000; /* Text on yellow buttons */
+
+  /* ===== color / alpha ===== */
+  --en-color-alpha-white-85: rgba(255,255,255,0.85); /* Secondary text (ratings, platform label) */
+  --en-color-alpha-white-70: rgba(255,255,255,0.7); /* Breadcrumbs, filter input border, meta text */
+  --en-color-alpha-white-55: rgba(255,255,255,0.55); /* Faint text */
+  --en-color-alpha-white-40: rgba(255,255,255,0.4); /* Disabled text, inactive checkout step, tag hover */
+  --en-color-alpha-white-30: rgba(255,255,255,0.3); /* Spinner track */
+  --en-color-alpha-white-25: rgba(255,255,255,0.25); /* Inset glow */
+  --en-color-alpha-white-20: rgba(255,255,255,0.2); /* Hairline separators */
+  --en-color-alpha-white-10: rgba(255,255,255,0.1); /* Dividers in dropdowns, ghost tag bg */
+  --en-color-alpha-black-70: rgba(0,0,0,0.7); /* Footer background */
+  --en-color-alpha-black-55: rgba(0,0,0,0.55); /* Modal backdrop, platform strip on card image */
+  --en-color-alpha-black-40: rgba(0,0,0,0.4); /* Drawer/menu backdrop, outline-button pressed */
+  --en-color-alpha-black-35: rgba(0,0,0,0.35); /* Input hover */
+  --en-color-alpha-black-30: rgba(0,0,0,0.3); /* Offer row bg, outline-button hover, input focus */
+  --en-color-alpha-black-25: rgba(0,0,0,0.25); /* Category nav bar bg */
+  --en-color-alpha-black-20: rgba(0,0,0,0.2); /* Input / select bg */
+  --en-color-alpha-black-10: rgba(0,0,0,0.1); /* Switch track, scroll fades */
+
+  /* ===== semantic / bg ===== */
+  --en-bg-page: var(--en-color-purple-700); /* Body background */
+  --en-bg-surface: var(--en-color-purple-850); /* Cards/panels on page (cart, checkout, notices) */
+  --en-bg-surface-raised: var(--en-color-purple-600); /* Filter sidebar, featured offer, menus, bottom sheets */
+  --en-bg-surface-sunken: var(--en-color-purple-950); /* Product card info area */
+  --en-bg-nav: var(--en-color-alpha-black-25); /* Category bar under header */
+  --en-bg-row: var(--en-color-alpha-black-30); /* Offer row / list row */
+  --en-bg-input: var(--en-color-alpha-black-20); /* Inputs and selects */
+  --en-bg-input-hover: var(--en-color-alpha-black-35);
+  --en-bg-input-focus: var(--en-color-alpha-black-30);
+  --en-bg-chip: var(--en-color-purple-900); /* Active filter chip */
+  --en-bg-overlay: var(--en-color-alpha-black-40); /* Drawer backdrop */
+  --en-bg-overlay-strong: var(--en-color-alpha-black-55); /* Modal backdrop / image caption strip */
+  --en-bg-footer: var(--en-color-alpha-black-70);
+  --en-bg-tooltip: var(--en-color-ink-900);
+  --en-bg-skeleton: var(--en-color-purple-500); /* Use with opacity 0.5 + shimmer */
+
+  /* ===== semantic / text ===== */
+  --en-text-primary: var(--en-color-white);
+  --en-text-secondary: var(--en-color-alpha-white-85);
+  --en-text-muted: var(--en-color-alpha-white-70);
+  --en-text-soft: var(--en-color-lavender-200); /* Nav links, descriptions */
+  --en-text-subtle: var(--en-color-lavender-400); /* "From" label, placeholder */
+  --en-text-disabled: var(--en-color-alpha-white-40);
+  --en-text-on-accent: var(--en-color-black); /* Text on yellow */
+  --en-text-link: var(--en-color-yellow-500);
+  --en-text-link-hover: var(--en-color-yellow-600);
+  --en-text-heading: var(--en-color-white);
+
+  /* ===== semantic / border ===== */
+  --en-border-strong: var(--en-color-white); /* Search box, outline buttons, badges */
+  --en-border-default: var(--en-color-alpha-white-70); /* Filter inputs */
+  --en-border-subtle: var(--en-color-alpha-white-20);
+  --en-border-divider: var(--en-color-alpha-white-10);
+  --en-border-accent: var(--en-color-yellow-500); /* Notice box, hover on outline buttons, checked controls */
+  --en-border-control: var(--en-color-lavender-200); /* Checkbox / radio idle border */
+
+  /* ===== semantic / accent ===== */
+  --en-accent-primary: var(--en-color-yellow-500);
+  --en-accent-primary-hover: var(--en-color-yellow-600);
+  --en-accent-primary-active: var(--en-color-yellow-700);
+  --en-accent-secondary: var(--en-color-pink-500); /* Pink button (promo) */
+  --en-accent-secondary-hover: var(--en-color-pink-700);
+
+  /* ===== semantic / status ===== */
+  --en-status-success: var(--en-color-teal-500);
+  --en-status-success-hover: var(--en-color-teal-600);
+  --en-status-focus: var(--en-color-teal-400); /* Focus outline color (Eneba uses it on input focus-within) */
+  --en-status-warning: var(--en-color-yellow-500); /* Important notice */
+  --en-status-danger: var(--en-color-pink-700);
+  --en-status-error: var(--en-color-red-600);
+  --en-status-discount: var(--en-color-lime-500); /* -67%, cashback % */
+  --en-status-cashback: var(--en-color-teal-300);
+  --en-status-sale: var(--en-color-red-500);
+
+  /* ===== semantic / region ===== */
+  --en-region-ok: var(--en-color-teal-500); /* Key works in visitor region (GLOBAL, matching country) */
+  --en-region-restricted: var(--en-color-pink-500); /* Key locked to another region (EUROPE, LATAM...) */
+
+  /* ===== gradient / promo ===== */
+  --en-gradient-promo: linear-gradient(90deg, #d32252 0%, #3c1395 100%); /* Promo nav pill ("Cyber Monday") */
+
+  /* ===== gradient / promo-dark ===== */
+  --en-gradient-promo-dark: linear-gradient(90deg, #a21a4a 0%, #351183 100%);
+
+  /* ===== gradient / promo-light ===== */
+  --en-gradient-promo-light: linear-gradient(90deg, #e0426e 0%, #7a4edf 100%); /* Promo pill ::before glow */
+
+  /* ===== gradient / sale ===== */
+  --en-gradient-sale: linear-gradient(90deg, rgb(232,7,0) 0%, rgb(105,0,0) 100%);
+
+  /* ===== gradient / panel ===== */
+  --en-gradient-panel: linear-gradient(to right, #2c0e6c 0%, #3c1395 100%); /* Info banners / loyalty blocks */
+
+  /* ===== gradient / panel-vertical ===== */
+  --en-gradient-panel-vertical: linear-gradient(180deg, #2c0e6c 0%, #3c1395 100%);
+
+  /* ===== gradient / drawer ===== */
+  --en-gradient-drawer: linear-gradient(to bottom, #2c0e6c 0%, #4618ac 280px, #4618ac 100%); /* Side drawer / account panel */
+
+  /* ===== gradient / loyalty ===== */
+  --en-gradient-loyalty: linear-gradient(to right, #c5b1f1, #ece5fa);
+
+  /* ===== gradient / skeleton-shimmer ===== */
+  --en-gradient-skeleton-shimmer: linear-gradient(90deg, transparent, rgba(70,24,172,0.4), transparent); /* Animated 1.2s infinite translateX(-100%→100%) */
+
+  /* ===== gradient / scroll-fade-left ===== */
+  --en-gradient-scroll-fade-left: linear-gradient(90deg, #4618ac 50%, transparent); /* Carousel edge fade */
+
+  /* ===== gradient / scroll-fade-right ===== */
+  --en-gradient-scroll-fade-right: linear-gradient(-90deg, #4618ac 50%, transparent);
+
+  /* ===== space / 0 ===== */
+  --en-space-0: 0px;
+
+  /* ===== space / 1 ===== */
+  --en-space-1: 3px; /* Micro (badge vertical padding) */
+
+  /* ===== space / 2 ===== */
+  --en-space-2: 5px; /* Most common gap (x32) */
+
+  /* ===== space / 3 ===== */
+  --en-space-3: 10px; /* Most common padding (x26) */
+
+  /* ===== space / 4 ===== */
+  --en-space-4: 15px; /* Card padding, chip x-padding */
+
+  /* ===== space / 5 ===== */
+  --en-space-5: 20px; /* Container gutter, panel padding, grid gap */
+
+  /* ===== space / 6 ===== */
+  --en-space-6: 30px; /* Heading bottom margin, modal/cookie padding */
+
+  /* ===== space / 7 ===== */
+  --en-space-7: 40px; /* Modal padding, section top padding */
+
+  /* ===== space / 8 ===== */
+  --en-space-8: 50px; /* Large horizontal padding */
+
+  /* ===== space / 9 ===== */
+  --en-space-9: 60px;
+
+  /* ===== radius / none ===== */
+  --en-radius-none: 0px; /* DEFAULT. Buttons, inputs, cards, panels are square on Eneba */
+
+  /* ===== radius / xs ===== */
+  --en-radius-xs: 2px; /* Sale ribbon */
+
+  /* ===== radius / sm ===== */
+  --en-radius-sm: 3px; /* Checkbox, small tags (x40 on store) */
+
+  /* ===== radius / md ===== */
+  --en-radius-md: 5px; /* Promo nav pill */
+
+  /* ===== radius / lg ===== */
+  --en-radius-lg: 10px; /* Pill badges ("Lowest price", "Digital good") */
+
+  /* ===== radius / xl ===== */
+  --en-radius-xl: 12px; /* Bottom-sheet top corners, switch */
+
+  /* ===== radius / 2xl ===== */
+  --en-radius-2xl: 15px; /* Filter chip */
+
+  /* ===== radius / pill ===== */
+  --en-radius-pill: 40px; /* Mobile "Sort and filter" button */
+
+  /* ===== radius / full ===== */
+  --en-radius-full: 50%; /* Avatars, seller logos */
+
+  /* ===== borderWidth / hairline ===== */
+  --en-border-width-hairline: 1px; /* Outline buttons, search, badges */
+
+  /* ===== borderWidth / control ===== */
+  --en-border-width-control: 2px; /* Checkbox/radio/switch, notice box */
+
+  /* ===== shadow / dropdown ===== */
+  --en-shadow-dropdown: 0 7px 15px 0 rgba(0,0,0,0.2); /* Popovers / dropdown menus */
+
+  /* ===== shadow / modal ===== */
+  --en-shadow-modal: 0 7px 17px 0 rgba(0,0,0,0.55); /* Dialogs */
+
+  /* ===== shadow / card ===== */
+  --en-shadow-card: 0 3px 9px 0 rgba(0,0,0,0.25); /* Featured offer box */
+
+  /* ===== shadow / popup ===== */
+  --en-shadow-popup: 0 0 15px 0 rgba(0,0,0,0.3); /* Cookie / geo popups */
+
+  /* ===== shadow / menu ===== */
+  --en-shadow-menu: 0 4px 4px 0 rgba(0,0,0,0.25);
+
+  /* ===== shadow / sticky-bottom ===== */
+  --en-shadow-sticky-bottom: 0 -4px 20px 0 rgba(0,0,0,0.7); /* Sticky mobile CTA bar */
+
+  /* ===== shadow / inset-input ===== */
+  --en-shadow-inset-input: inset 0 1px 3px #1f0a4d; /* Inputs / selects */
+
+  /* ===== shadow / inset-glow ===== */
+  --en-shadow-inset-glow: inset 0 0 5px 0 rgba(255,255,255,0.25);
+
+  /* ===== shadow / ribbon ===== */
+  --en-shadow-ribbon: 2px 3px 0 #99001f;
+
+  /* ===== shadow / focus ===== */
+  --en-shadow-focus: 0 0 0 2px #3ddcb3; /* [EXT] EXTENSION: keyboard focus ring (Eneba outline color) */
+
+  /* ===== zIndex / base ===== */
+  --en-z-base: 1;
+
+  /* ===== zIndex / raised ===== */
+  --en-z-raised: 2;
+
+  /* ===== zIndex / dropdown ===== */
+  --en-z-dropdown: 6;
+
+  /* ===== zIndex / header-sticky ===== */
+  --en-z-header-sticky: 9;
+
+  /* ===== zIndex / floating-widget ===== */
+  --en-z-floating-widget: 11;
+
+  /* ===== zIndex / toast ===== */
+  --en-z-toast: 15;
+
+  /* ===== zIndex / drawer ===== */
+  --en-z-drawer: 17;
+
+  /* ===== zIndex / overlay ===== */
+  --en-z-overlay: 18; /* Modal + backdrop */
+
+  /* ===== zIndex / mobile-search ===== */
+  --en-z-mobile-search: 19;
+
+  /* ===== zIndex / bottom-sheet ===== */
+  --en-z-bottom-sheet: 20;
+
+  /* ===== breakpoint / xs ===== */
+  --en-bp-xs: 360px;
+
+  /* ===== breakpoint / sm ===== */
+  --en-bp-sm: 400px;
+
+  /* ===== breakpoint / md ===== */
+  --en-bp-md: 600px; /* MOBILE ≤600 (x55 media queries) */
+
+  /* ===== breakpoint / lg ===== */
+  --en-bp-lg: 930px; /* TABLET ≤930: header collapses to burger + icons (x35) */
+
+  /* ===== breakpoint / xl ===== */
+  --en-bp-xl: 1200px; /* DESKTOP-COMPACT ≤1200 (fluid type kicks in) */
+
+  /* ===== breakpoint / 2xl ===== */
+  --en-bp-2xl: 1920px;
+
+  /* ===== layout / container-max ===== */
+  --en-layout-container-max: 1200px; /* Content width; wrapper is max-width calc(1200px + 40px) with 20px side padding */
+
+  /* ===== layout / container-gutter ===== */
+  --en-layout-container-gutter: 20px;
+
+  /* ===== layout / container-wide ===== */
+  --en-layout-container-wide: 1360px; /* Product page content width at 1440 viewport (40px side padding) */
+
+  /* ===== layout / header-top-height ===== */
+  --en-layout-header-top-height: 97px; /* Logo + search + actions row (search 57px + 20px top/bottom) */
+
+  /* ===== layout / header-nav-height ===== */
+  --en-layout-header-nav-height: 50px; /* Category bar */
+
+  /* ===== layout / header-mobile-height ===== */
+  --en-layout-header-mobile-height: 51px;
+
+  /* ===== layout / sidebar-width ===== */
+  --en-layout-sidebar-width: 220px; /* Store filters */
+
+  /* ===== layout / grid-gap ===== */
+  --en-layout-grid-gap: 20px;
+
+  /* ===== layout / card-width ===== */
+  --en-layout-card-width: 225px; /* 4 per row in 960px catalog column; 5 per row (182px) in cart */
+
+  /* ===== layout / card-image-ratio ===== */
+  --en-layout-card-image-ratio: 225 / 315; /* Portrait 5:7 cover */
+
+  /* ===== layout / featured-offer-width ===== */
+  --en-layout-featured-offer-width: 350px;
+
+  /* ===== layout / drawer-width ===== */
+  --en-layout-drawer-width: 400px; /* Categories drawer (mobile menu min 300px) */
+
+  /* ===== layout / modal-width ===== */
+  --en-layout-modal-width: 500px; /* Added-to-cart dialog (max 800px) */
+
+  /* ===== component / button ===== */
+  --en-button-height: 35px; /* Buy now / Add to cart / View offers / Proceed to checkout */
+  --en-button-height-lg: 40px; /* Sort button, auth buttons (36–40px) */
+  --en-button-height-sm: 28px; /* Ghost tag button */
+  --en-button-padding-x: 10px;
+  --en-button-radius: var(--en-radius-none);
+  --en-button-disabled-opacity: 0.5;
+  --en-button-primary-bg: var(--en-color-yellow-500);
+  --en-button-primary-bg-hover: var(--en-color-yellow-600);
+  --en-button-primary-bg-active: var(--en-color-yellow-700);
+  --en-button-primary-text: var(--en-color-black);
+  --en-button-outline-border: var(--en-color-white);
+  --en-button-outline-text: var(--en-color-white);
+  --en-button-outline-bg-hover: var(--en-color-alpha-black-30);
+  --en-button-outline-border-hover: var(--en-color-yellow-500);
+  --en-button-outline-bg-active: var(--en-color-alpha-black-40);
+  --en-button-pink-bg: var(--en-color-pink-500);
+  --en-button-pink-bg-hover: var(--en-color-pink-700);
+  --en-button-ghost-bg: var(--en-color-alpha-white-10);
+  --en-button-ghost-bg-hover: var(--en-color-alpha-white-40);
+  --en-button-ghost-text: var(--en-color-alpha-white-85);
+  --en-button-success-bg: var(--en-color-teal-500);
+  --en-button-success-bg-hover: var(--en-color-teal-600);
+
+  /* ===== component / input ===== */
+  --en-input-height: 40px; /* min-height */
+  --en-input-padding-x: 20px; /* 10px in compact filters */
+  --en-input-bg: var(--en-color-alpha-black-20);
+  --en-input-bg-hover: var(--en-color-alpha-black-35);
+  --en-input-bg-focus: var(--en-color-alpha-black-30);
+  --en-input-text: var(--en-color-lavender-400); /* Turns white on focus */
+  --en-input-shadow: var(--en-shadow-inset-input);
+  --en-input-focus-outline: 1px solid #3ddcb3;
+  --en-input-error-outline: 1px solid #e76a8c;
+  --en-input-font-size: 16px;
+  --en-input-font-weight: 600;
+
+  /* ===== component / search ===== */
+  --en-search-height: 57px; /* Outer box incl. 1px border; input itself 55px */
+  --en-search-width: 550px;
+  --en-search-border: 1px solid #ffffff;
+  --en-search-padding-x: 10px;
+  --en-search-icon-offset: 40px; /* Input padding-left for magnifier */
+  --en-search-font-size: 19px;
+  --en-search-font-weight: 800;
+  --en-search-dropdown-bg: var(--en-color-purple-700);
+  --en-search-dropdown-divider: var(--en-color-alpha-white-10);
+  --en-search-suggestion-height: 40px;
+  --en-search-result-thumb: 72px x 102px;
+  --en-search-backdrop: var(--en-color-alpha-black-40);
+
+  /* ===== component / header ===== */
+  --en-header-bg: transparent; /* Sits on page purple */
+  --en-header-nav-bg: var(--en-color-alpha-black-25);
+  --en-header-nav-link-color: var(--en-color-lavender-200);
+  --en-header-nav-link-hover: var(--en-color-yellow-500);
+  --en-header-nav-link-padding: 10px;
+  --en-header-promo-pill-bg: var(--en-gradient-promo);
+  --en-header-promo-pill-radius: 5px;
+  --en-header-promo-pill-padding: 5px 15px;
+  --en-header-icon-size: 24px;
+  --en-header-cart-badge-bg: var(--en-color-pink-700);
+  --en-header-cart-badge-size: 16px;
+
+  /* ===== component / card ===== */
+  --en-card-width: 225px;
+  --en-card-image-height: 315px;
+  --en-card-body-bg: var(--en-color-purple-950);
+  --en-card-body-padding: 15px 15px 10px;
+  --en-card-platform-strip-bg: var(--en-color-alpha-black-55);
+  --en-card-platform-strip-height: 22px;
+  --en-card-hover-shift: -95px; /* Info panel slides up (transform .3s) revealing Add to cart + View offers buttons (gap 10px) */
+  --en-card-cashback-border: 1px solid #63e3c2;
+  --en-card-cashback-ribbon-bg: var(--en-color-teal-300);
+  --en-card-cashback-ribbon-text: var(--en-color-purple-950);
+  --en-card-wishlist-flag: 48px x 64px; /* Bookmark-shaped wishlist button (top-right) */
+  --en-card-cover-ratio: 5 / 7; /* [EXT] Fixed cover frame (225x315). Eneba source covers vary (300x421, 300x450, 264x352) and are cropped with object-fit: cover */
+  --en-card-body-height: 132px; /* [EXT] Fixed info area so every card in a row has the same height (title 2 lines + region + price) */
+  --en-card-title-height: 36px; /* [EXT] 2 lines x 18px, clamped */
+  --en-card-cta-height: 80px; /* [EXT] Add to cart + View offers revealed on hover (2 x 35px + 10px gap) */
+  --en-card-hover-lift: -4px; /* [EXT]  */
+  --en-card-image-zoom: 1.06; /* [EXT] Cover scale on hover (transform only) */
+  --en-card-discount-badge-bg: var(--en-color-lime-500); /* [EXT] Solid -67% badge on the cover (top-left) */
+  --en-card-discount-badge-text: var(--en-color-purple-950); /* [EXT]  */
+  --en-card-cashback-badge-bg: var(--en-color-teal-300); /* [EXT]  */
+  --en-card-platform-strip-height-v2: 28px; /* [EXT] Brand-coloured strip with vector platform logo + name */
+
+  /* ===== component / platform ===== */
+  --en-platform-steam-bg: #1b2838; /* [EXT] Steam store navy. Logo white */
+  --en-platform-xbox-bg: #107c10; /* [EXT] Xbox green */
+  --en-platform-playstation-bg: #0070d1; /* [EXT] PlayStation blue */
+  --en-platform-nintendo-bg: #e60012; /* [EXT] Nintendo red */
+  --en-platform-gog-bg: #86328a; /* [EXT] GOG purple */
+  --en-platform-ea-bg: #ff4747; /* [EXT] EA red */
+  --en-platform-logo-size: 16px; /* [EXT]  */
+
+  /* ===== component / offer ===== */
+  --en-offer-row-bg: var(--en-color-alpha-black-30);
+  --en-offer-row-padding: 20px;
+  --en-offer-row-gap: 15px;
+  --en-offer-row-min-height: 80px;
+  --en-offer-row-spacing: 8px; /* Vertical gap between rows */
+  --en-offer-seller-logo: 40px; /* Circle */
+  --en-offer-verified-color: var(--en-color-teal-500);
+  --en-offer-rating-star: var(--en-color-yellow-500);
+  --en-offer-lowest-badge-border: 1px solid #ffffff;
+  --en-offer-lowest-badge-radius: 10px;
+  --en-offer-lowest-badge-padding: 2px 7px;
+  --en-offer-count-color: var(--en-color-teal-500); /* "22 other offers" number */
+  --en-offer-featured-bg: var(--en-color-purple-600);
+  --en-offer-featured-padding: 20px 20px 15px;
+  --en-offer-featured-shadow: var(--en-shadow-card);
+
+  /* ===== component / filter ===== */
+  --en-filter-panel-bg: var(--en-color-purple-600); /* Each collapsible group */
+  --en-filter-panel-gap: 2px; /* Groups separated by page bg */
+  --en-filter-group-title-padding: 15px 20px 10px;
+  --en-filter-list-padding-x: 20px;
+  --en-filter-checkbox-size: 20px;
+  --en-filter-checkbox-border: 2px solid rgba(255,255,255,0.7);
+  --en-filter-checkbox-radius: 3px;
+  --en-filter-checkbox-checked-bg: var(--en-color-yellow-500);
+  --en-filter-checkbox-check-color: var(--en-color-purple-850);
+  --en-filter-count-color: var(--en-color-lavender-400);
+  --en-filter-chip-bg: var(--en-color-purple-900);
+  --en-filter-chip-height: 30px;
+  --en-filter-chip-radius: 15px;
+  --en-filter-chip-padding: 5px 15px;
+  --en-filter-clear-all-color: var(--en-color-yellow-500);
+  --en-filter-switch-size: 46px x 24px;
+
+  /* ===== component / pagination ===== */
+  --en-pagination-item-padding: 10px;
+  --en-pagination-item-font: 16px / 24px 800;
+  --en-pagination-active-color: var(--en-color-yellow-500);
+  --en-pagination-arrow-size: 44px x 57px;
+
+  /* ===== component / notice ===== */
+  --en-notice-bg: var(--en-color-purple-850);
+  --en-notice-border: 2px solid #fad318;
+  --en-notice-padding: 15px 20px;
+  --en-notice-gap: 15px;
+  --en-notice-title-color: var(--en-color-yellow-500);
+
+  /* ===== component / badge ===== */
+  --en-badge-outline-height: 17px;
+  --en-badge-pill-radius: 10px;
+  --en-badge-digital-good: 1px solid #23c299 / text #23c299 / 12px 400 / 2px 8px; /* Search dropdown chip */
+  --en-badge-new-bg: var(--en-color-teal-300);
+  --en-badge-new-text: var(--en-color-purple-950);
+  --en-badge-discount-text: var(--en-color-lime-500);
+
+  /* ===== component / modal ===== */
+  --en-modal-bg: var(--en-color-purple-700);
+  --en-modal-padding: 40px;
+  --en-modal-width: 500px;
+  --en-modal-shadow: var(--en-shadow-modal);
+  --en-modal-backdrop: var(--en-color-alpha-black-55);
+  --en-modal-enter-animation: fade + translateY(-10px→0) 200ms;
+
+  /* ===== component / checkout ===== */
+  --en-checkout-header-bg: var(--en-color-purple-850);
+  --en-checkout-header-height: 94px;
+  --en-checkout-step-active: var(--en-color-teal-500);
+  --en-checkout-step-inactive: var(--en-color-alpha-white-40);
+  --en-checkout-step-dot: 24px;
+  --en-checkout-panel-bg: var(--en-color-purple-850);
+  --en-checkout-panel-padding: 20px;
+  --en-checkout-panel-gap: 20px;
+  --en-checkout-cart-column: 635px;
+  --en-checkout-summary-column: 355px;
+  --en-checkout-item-thumb: 90px x 127px;
+  --en-checkout-qty-button: 25px;
+
+  /* ===== component / skeleton ===== */
+  --en-skeleton-bg: var(--en-color-purple-500);
+  --en-skeleton-opacity: 0.5;
+  --en-skeleton-shimmer: var(--en-gradient-skeleton-shimmer);
+  --en-skeleton-duration: 1.2s;
+
+  /* ===== component / tooltip ===== */
+  --en-tooltip-bg: var(--en-color-ink-900);
+  --en-tooltip-padding: 10px;
+  --en-tooltip-font-size: 14px;
+  --en-tooltip-font-weight: 600;
+
+  /* ===== component / scratch ===== */
+  --en-scratch-card-bg: var(--en-color-purple-950); /* [EXT] EXTENSION: our scratch-to-reveal card (not on eneba.com) */
+  --en-scratch-card-border: 1px solid #63e3c2; /* [EXT]  */
+  --en-scratch-cover-gradient: linear-gradient(135deg, #c5b1f1 0%, #ece5fa 45%, #b3aac9 100%); /* [EXT] Metallic lavender cover (from loyalty gradient) */
+  --en-scratch-cover-text: var(--en-color-purple-850); /* [EXT]  */
+  --en-scratch-reveal-threshold: 0.6; /* [EXT] 60% scratched → request key (per ТЗ) */
+  --en-scratch-brush-size: 44px; /* [EXT] Soft-edged brush, strokes are interpolated between pointer events */
+  --en-scratch-code-font: var(--en-font-family-code); /* [EXT]  */
+  --en-scratch-code-size: 22px; /* [EXT]  */
+  --en-scratch-code-letter-spacing: 2px; /* [EXT]  */
+  --en-scratch-revealed-accent: var(--en-color-teal-500); /* [EXT]  */
+  --en-scratch-foil-gradient: linear-gradient(115deg, #9a8fc0 0%, #e9e4f7 22%, #b9b0d6 40%, #f7f5fc 55%, #a79dca 72%, #e3ddf3 100%); /* [EXT] Silver-lavender scratch foil (from lavender primitives) */
+  --en-scratch-holo-gradient: conic-gradient(from 0deg, #fad318, #23c299, #63e3c2, #e76a8c, #7841e6, #fad318); /* [EXT] Animated holographic edge of the key card */
+  --en-scratch-dissolve-duration: 450ms; /* [EXT] Foil fade + scale after threshold */
+  --en-scratch-char-stagger: 28ms; /* [EXT] Per-character reveal delay */
+  --en-scratch-notch-size: 14px; /* [EXT] Ticket notches on the key card */
+
+  /* ===== font / family ===== */
+  --en-font-family-base: "metropolis", Arial, Helvetica, sans-serif; /* Metropolis (public domain / Unlicense). Install @fontsource/metropolis */
+  --en-font-family-mono: "metropolis-monospace", "metropolis", Arial, Helvetica, sans-serif; /* Eneba-private tabular variant; use base font + font-variant-numeric: tabular-nums instead */
+  --en-font-family-code: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; /* [EXT] EXTENSION: digital key code display */
+
+  /* ===== font / weight ===== */
+  --en-font-weight-regular: 400; /* Metropolis-Regular */
+  --en-font-weight-medium: 600; /* Eneba maps weight 600 → Metropolis-MEDIUM file */
+  --en-font-weight-bold: 800; /* Eneba maps weight 800 → Metropolis-BOLD file (700/900 in CSS also render Bold) */
+
+  /* ===== font / size ===== */
+  --en-font-size-2xs: 10px; /* Platform label on card, badge */
+  --en-font-size-xs: 11px; /* Rating, "Lowest price" badge */
+  --en-font-size-sm: 12px; /* Card title, card region, captions, footer links */
+  --en-font-size-sm-plus: 13px; /* Notice body */
+  --en-font-size-base: 14px; /* Body small, filters, breadcrumbs, seller name */
+  --en-font-size-md: 15px; /* Buttons, select value */
+  --en-font-size-lg: 16px; /* Body, nav links, filter group titles */
+  --en-font-size-xl: 18px; /* h3, panel titles ("My cart", "Summary") */
+  --en-font-size-2xl: 20px; /* Offer price, modal title */
+  --en-font-size-3xl: 22px; /* Card price */
+  --en-font-size-4xl: 24px; /* h2 base / h1 mobile */
+  --en-font-size-5xl: 26px; /* Product page title */
+  --en-font-size-6xl: 30px; /* Page/section heading, cart total */
+  --en-font-size-display: 80px; /* Login hero "Hi! It's nice to see you!" */
+
+  /* ===== font / lineHeight ===== */
+  --en-font-line-height-none: 1; /* Buttons, labels, prices (Eneba uses 1 a lot: x31) */
+  --en-font-line-height-tight: 1.2;
+  --en-font-line-height-snug: 1.25; /* Headings */
+  --en-font-line-height-normal: 1.5; /* Body */
+
+  /* ===== font / letterSpacing ===== */
+  --en-font-letter-spacing-normal: normal; /* Eneba does not track text (only 2 rules with 1px/2px) */
+  --en-font-letter-spacing-wide: 1px;
+
+  /* ===== motion / duration ===== */
+  --en-duration-instant: 100ms; /* Select / dropdown (all .1s ease-out) */
+  --en-duration-fast: 120ms; /* Drawer slide */
+  --en-duration-base: 150ms; /* DEFAULT: color/bg/border/fill (x94) */
+  --en-duration-medium: 200ms; /* Offer row, modal enter */
+  --en-duration-slow: 250ms; /* Backdrop fade, panel slide */
+  --en-duration-card: 300ms; /* Product card info slide-up on hover */
+  --en-duration-shimmer: 1200ms; /* Skeleton */
+  --en-duration-spinner: 1000ms;
+
+  /* ===== motion / easing ===== */
+  --en-easing-standard: ease-in-out; /* Default (x80+) */
+  --en-easing-out: ease-out;
+  --en-easing-linear: linear; /* Spinners */
+
+  /* ===== text styles (font shorthand) ===== */
+  --en-text-heading-page: 800 30px/37.5px var(--en-font-family-base);
+  --en-text-heading-product: 800 26px/32.5px var(--en-font-family-base);
+  --en-text-heading-panel: 800 18px/22px var(--en-font-family-base);
+  --en-text-heading-sub: 800 16px/24px var(--en-font-family-base);
+  --en-text-body: 400 16px/24px var(--en-font-family-base);
+  --en-text-body-sm: 400 14px/21px var(--en-font-family-base);
+  --en-text-caption: 400 12px/18px var(--en-font-family-base);
+  --en-text-nav-link: 600 16px/16px var(--en-font-family-base);
+  --en-text-breadcrumb: 400 14px/16.8px var(--en-font-family-base);
+  --en-text-button: 800 15px/15px var(--en-font-family-base);
+  --en-text-button-sm: 600 12px/12px var(--en-font-family-base);
+  --en-text-label: 600 12px/12px var(--en-font-family-base);
+  --en-text-card-title: 800 12px/18px var(--en-font-family-base);
+  --en-text-card-region: 800 12px/12px var(--en-font-family-base);
+  --en-text-card-from: 800 12px/12px var(--en-font-family-base);
+  --en-text-card-price: 800 22px/22px var(--en-font-family-base);
+  --en-text-offer-price: 800 20px/25px var(--en-font-family-base);
+  --en-text-price-total: 800 30px/30px var(--en-font-family-base);
+  --en-text-seller-name: 600 14px/25.2px var(--en-font-family-base);
+  --en-text-rating: 800 11px/12.1px var(--en-font-family-base);
+  --en-text-platform-label: 800 10px/10px var(--en-font-family-base);
+  --en-text-overline: 800 10px/12px var(--en-font-family-base);
+  --en-text-search-input: 800 19px/19px var(--en-font-family-base);
+}

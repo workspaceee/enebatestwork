@@ -1,0 +1,16 @@
+.git
+**/node_modules
+**/.env
+frontend/dist
+marketplace/vendor
+marketplace/storage/logs/*
+marketplace/storage/framework/cache/*
+marketplace/storage/framework/sessions/*
+marketplace/storage/framework/views/*
+marketplace/bootstrap/cache/*.php
+backend
+tests
+test_reports
+memory
+docs
+.emergent

@@ -1,0 +1,26 @@
+/* Utility classes for Eneba composite text styles (generated). Requires tokens.css */
+.en-text-heading-page { font: var(--en-text-heading-page); }
+.en-text-heading-product { font: var(--en-text-heading-product); }
+.en-text-heading-panel { font: var(--en-text-heading-panel); }
+.en-text-heading-sub { font: var(--en-text-heading-sub); }
+.en-text-body { font: var(--en-text-body); }
+.en-text-body-sm { font: var(--en-text-body-sm); }
+.en-text-caption { font: var(--en-text-caption); }
+.en-text-nav-link { font: var(--en-text-nav-link); color: var(--en-color-lavender-200); }
+.en-text-breadcrumb { font: var(--en-text-breadcrumb); color: var(--en-color-alpha-white-70); }
+.en-text-button { font: var(--en-text-button); }
+.en-text-button-sm { font: var(--en-text-button-sm); }
+.en-text-label { font: var(--en-text-label); }
+.en-text-card-title { font: var(--en-text-card-title); }
+.en-text-card-region { font: var(--en-text-card-region); text-transform: uppercase; }
+.en-text-card-from { font: var(--en-text-card-from); color: var(--en-color-lavender-400); }
+.en-text-card-price { font: var(--en-text-card-price); }
+.en-text-offer-price { font: var(--en-text-offer-price); }
+.en-text-price-total { font: var(--en-text-price-total); }
+.en-text-seller-name { font: var(--en-text-seller-name); }
+.en-text-rating { font: var(--en-text-rating); color: var(--en-color-alpha-white-85); }
+.en-text-platform-label { font: var(--en-text-platform-label); color: var(--en-color-alpha-white-85); }
+.en-text-overline { font: var(--en-text-overline); text-transform: uppercase; color: var(--en-color-yellow-500); }
+.en-text-search-input { font: var(--en-text-search-input); }
+@media (max-width: 930px) { .en-text-heading-page { font-size: 27px; line-height: 1.25; } }
+@media (max-width: 600px) { .en-text-heading-page { font-size: 24px; line-height: 1.25; } .en-text-heading-product { font-size: 22px; line-height: 1.25; } }

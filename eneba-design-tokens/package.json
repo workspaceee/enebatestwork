@@ -1,0 +1,12 @@
+{
+  "name": "eneba-design-tokens",
+  "version": "1.1.0",
+  "description": "Design tokens measured on eneba.com (2026-11-30) for the Eneba Intern Assignment marketplace",
+  "type": "module",
+  "main": "dist/tokens.ts",
+  "files": ["dist", "docs", "src"],
+  "scripts": {
+    "build": "node scripts/build.mjs"
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,32 @@
+/**
+ * Metropolis font, mapped EXACTLY like eneba.com does it:
+ *   weight 400 -> Metropolis Regular
+ *   weight 600 -> Metropolis MEDIUM   (eneba: Metropolis-Medium.woff2 declared as 600)
+ *   weight 800 -> Metropolis BOLD     (eneba: Metropolis-Bold.woff2 declared as 800)
+ * So `font-weight: 600 / 800` in our CSS renders pixel-identical to Eneba.
+ *
+ * Font files are bundled in ./fonts (from @fontsource/metropolis 5.3.0, public domain / Unlicense).
+ * Relative url() works in Vite, webpack/CRA and Laravel Vite without extra config.
+ * Do NOT hot-link static.eneba.games: that is Eneba's CDN, not a public font host.
+ */
+@font-face {
+  font-family: "metropolis";
+  src: url("./fonts/metropolis-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "metropolis";
+  src: url("./fonts/metropolis-latin-500-normal.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "metropolis";
+  src: url("./fonts/metropolis-latin-700-normal.woff2") format("woff2");
+  font-weight: 700 900; /* Eneba CSS also uses 700/900 → rendered with Bold */
+  font-style: normal;
+  font-display: swap;
+}

@@ -1,0 +1,130 @@
+{
+ "note": "Game art (c) respective publishers, used for a non-commercial demo. Source: Steam store CDN (official library assets).",
+ "files": {
+  "covers/cyberpunk-2077": {
+   "steam_app_id": 1091500,
+   "source": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1091500/library_600x900.jpg"
+  },
+  "covers/elden-ring": {
+   "steam_app_id": 1245620,
+   "source": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1245620/library_600x900.jpg"
+  },
+  "covers/baldurs-gate-3": {
+   "steam_app_id": 1086940,
+   "source": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1086940/library_600x900.jpg"
+  },
+  "covers/the-witcher-3-wild-hunt": {
+   "steam_app_id": 292030,
+   "source": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/292030/library_600x900.jpg"
+  },
+  "covers/red-dead-redemption-2": {
+   "steam_app_id": 1174180,
+   "source": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1174180/library_600x900.jpg"
+  },
+  "covers/god-of-war": {
+   "steam_app_id": 1593500,
+   "source": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1593500/library_600x900.jpg"
+  },
+  "covers/black-myth-wukong": {
+   "steam_app_id": 2358720,
+   "source": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2358720/library_600x900.jpg"
+  },
+  "covers/palworld": {
+   "steam_app_id": 1623730,
+   "source": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1623730/library_600x900.jpg"
+  },
+  "covers/hogwarts-legacy": {
+   "steam_app_id": 990080,
+   "source": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/990080/library_600x900.jpg"
+  },
+  "covers/stardew-valley": {
+   "steam_app_id": 413150,
+   "source": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/413150/library_600x900.jpg"
+  },
+  "covers/hades": {
+   "steam_app_id": 1145360,
+   "source": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1145360/library_600x900.jpg"
+  },
+  "covers/hollow-knight": {
+   "steam_app_id": 367520,
+   "source": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/367520/library_600x900.jpg"
+  },
+  "covers/sekiro-shadows-die-twice": {
+   "steam_app_id": 814380,
+   "source": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/814380/library_600x900.jpg"
+  },
+  "covers/forza-horizon-5": {
+   "steam_app_id": 1551360,
+   "source": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1551360/library_600x900.jpg"
+  },
+  "covers/starfield": {
+   "steam_app_id": 1716740,
+   "source": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1716740/library_600x900.jpg"
+  },
+  "covers/helldivers-2": {
+   "steam_app_id": 553850,
+   "source": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/553850/library_600x900.jpg"
+  },
+  "covers/it-takes-two": {
+   "steam_app_id": 1426210,
+   "source": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1426210/library_600x900.jpg"
+  },
+  "covers/split-fiction": {
+   "steam_app_id": 2001120,
+   "source": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2001120/library_600x900.jpg"
+  },
+  "covers/ready-or-not": {
+   "steam_app_id": 1144200,
+   "source": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1144200/library_600x900.jpg"
+  },
+  "covers/lethal-company": {
+   "steam_app_id": 1966720,
+   "source": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1966720/library_600x900.jpg"
+  },
+  "covers/terraria": {
+   "steam_app_id": 105600,
+   "source": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/105600/library_600x900.jpg"
+  },
+  "covers/doom-eternal": {
+   "steam_app_id": 782330,
+   "source": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/782330/library_600x900.jpg"
+  },
+  "covers/resident-evil-4": {
+   "steam_app_id": 2050650,
+   "source": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2050650/library_600x900.jpg"
+  },
+  "covers/monster-hunter-wilds": {
+   "steam_app_id": 2246340,
+   "source": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2246340/library_600x900.jpg"
+  },
+  "covers/kingdom-come-deliverance-2": {
+   "steam_app_id": 1771300,
+   "source": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1771300/library_600x900.jpg"
+  },
+  "heroes/cyberpunk-2077": {
+   "steam_app_id": 1091500,
+   "source": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1091500/library_hero.jpg",
+   "logo": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1091500/logo.png"
+  },
+  "heroes/elden-ring": {
+   "steam_app_id": 1245620,
+   "source": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1245620/library_hero.jpg",
+   "logo": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1245620/logo.png"
+  },
+  "heroes/baldurs-gate-3": {
+   "steam_app_id": 1086940,
+   "source": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1086940/library_hero.jpg",
+   "logo": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1086940/logo.png"
+  },
+  "heroes/black-myth-wukong": {
+   "steam_app_id": 2358720,
+   "source": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2358720/library_hero.jpg",
+   "logo": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2358720/logo.png"
+  },
+  "heroes/split-fiction": {
+   "steam_app_id": 2001120,
+   "source": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2001120/library_hero.jpg",
+   "logo": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2001120/logo.png"
+  }
+ }
+}
